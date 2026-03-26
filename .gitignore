@@ -1,0 +1,23 @@
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Dependency directories
+node_modules/
+
+# Local browser automation profiles
+.chrome-headless/
+.chrome-headless-*/
+.edge-headless/
+
+# Logs and transient command output
+*.log
+chrome-*.txt
+edge-*.txt
+xhs-rendered*.txt
+xhs-rendered*.html
+
+# Temporary scratch files
+.tmp-*

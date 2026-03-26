@@ -1,0 +1,74 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>厨房搭配助手 - 食材文档推荐版</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="hero">
+        <p class="eyebrow">Kitchen Planner</p>
+        <h1>点击按钮选择你有的食材</h1>
+        <p class="desc">
+          把冰箱里的食材小伙伴点一点，今晚菜单就有灵感啦。
+          按 3 大类慢慢挑，轻松拼出你想做的那一餐。
+        </p>
+      </section>
+
+      <section class="panel-grid">
+        <article class="panel" aria-labelledby="ingredient-title">
+          <div class="panel-head">
+            <h2 id="ingredient-title">食材</h2>
+            <span id="ingredient-count" class="count">0 项</span>
+          </div>
+          <p class="hint">按 3 大类与二级子类点击勾选食材</p>
+          <p id="ingredient-suggest-status" class="hint hint-suggest">选择食材后，会高亮可搭配食材。</p>
+          <div id="ingredient-options" class="option-wrap" aria-live="polite"></div>
+          <p class="selected-title">已选择食材</p>
+          <div id="ingredient-tags" class="tag-wrap" aria-live="polite"></div>
+          <button id="ingredient-clear" class="ghost-btn" type="button">清空已选食材</button>
+        </article>
+
+        <article id="tool-panel" class="panel" aria-labelledby="tool-title">
+          <div class="panel-head">
+            <h2 id="tool-title">厨具</h2>
+            <span id="tool-count" class="count">0 项</span>
+          </div>
+          <p class="hint">点击按钮勾选你可用的厨具</p>
+          <div id="tool-options" class="option-wrap" aria-live="polite"></div>
+          <p class="selected-title">已选择厨具</p>
+          <div id="tool-tags" class="tag-wrap" aria-live="polite"></div>
+          <button id="tool-clear" class="ghost-btn" type="button">清空已选厨具</button>
+        </article>
+      </section>
+
+      <section class="result-panel" aria-labelledby="result-title">
+        <div class="result-head">
+          <h2 id="result-title">今晚吃点啥</h2>
+          <div class="result-actions">
+            <button id="generate-btn" class="primary-btn" type="button">帮我想想吃啥</button>
+          </div>
+        </div>
+
+        <p id="search-status" class="search-status">先点几样食材，我来给你配菜单。</p>
+
+        <div class="xhs-section">
+          <h3 class="xhs-title">给你整理的做法</h3>
+          <div id="xhs-collection-results" class="recipe-grid" aria-live="polite">
+            <p class="empty">这里还空着，先选食材试试吧。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

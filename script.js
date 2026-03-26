@@ -1,0 +1,1713 @@
+﻿const PRESETS = {
+  ingredientGroups: [
+    {
+      label: "蛋白类",
+      emoji: "🍖",
+      subgroups: [
+        {
+          label: "肉禽蛋",
+          emoji: "🥩",
+          items: [
+            { label: "鸡蛋", emoji: "🥚" },
+            { label: "鹌鹑蛋", emoji: "🥚" },
+            { label: "鸡胸肉", emoji: "🍗" },
+            { label: "鸡腿肉", emoji: "🍖" },
+            { label: "鸡翅", emoji: "🍗" },
+            { label: "猪肉", emoji: "🥩" },
+            { label: "五花肉", emoji: "🥓" },
+            { label: "里脊肉", emoji: "🥩" },
+            { label: "排骨", emoji: "🍖" },
+            { label: "牛肉", emoji: "🐄" },
+            { label: "肉末", emoji: "🥩" },
+            { label: "午餐肉", emoji: "🥫" },
+            { label: "腊肠", emoji: "🌭" },
+            { label: "鸭胸肉", emoji: "🦆" },
+          ],
+        },
+        {
+          label: "水产海鲜",
+          emoji: "🦐",
+          items: [
+            { label: "虾仁", emoji: "🦐" },
+            { label: "鱼片", emoji: "🐟" },
+            { label: "三文鱼", emoji: "🍣" },
+            { label: "鳕鱼", emoji: "🐟" },
+            { label: "带鱼", emoji: "🐠" },
+            { label: "蛤蜊", emoji: "🦪" },
+            { label: "鱿鱼", emoji: "🦑" },
+            { label: "扇贝", emoji: "🦪" },
+          ],
+        },
+      ],
+    },
+    {
+      label: "鲜材类",
+      emoji: "🥬",
+      subgroups: [
+        {
+          label: "蔬菜",
+          emoji: "🥕",
+          items: [
+            { label: "番茄", emoji: "🍅" },
+            { label: "土豆", emoji: "🥔" },
+            { label: "洋葱", emoji: "🧅" },
+            { label: "胡萝卜", emoji: "🥕" },
+            { label: "青椒", emoji: "🫑" },
+            { label: "黄瓜", emoji: "🥒" },
+            { label: "生菜", emoji: "🥬" },
+            { label: "青菜", emoji: "🥬" },
+            { label: "小白菜", emoji: "🥬" },
+            { label: "娃娃菜", emoji: "🥬" },
+            { label: "西兰花", emoji: "🥦" },
+            { label: "菠菜", emoji: "🥬" },
+            { label: "白菜", emoji: "🥬" },
+            { label: "包菜", emoji: "🥬" },
+            { label: "芹菜", emoji: "🌿" },
+            { label: "豆芽", emoji: "🌱" },
+            { label: "芦笋", emoji: "🌿" },
+            { label: "茄子", emoji: "🍆" },
+            { label: "西葫芦", emoji: "🥒" },
+            { label: "菜花", emoji: "🥦" },
+            { label: "玉米", emoji: "🌽" },
+            { label: "南瓜", emoji: "🎃" },
+            { label: "莲藕", emoji: "🪷" },
+          ],
+        },
+        {
+          label: "豆制品菌菇",
+          emoji: "🍄",
+          items: [
+            { label: "豆腐", emoji: "🫘" },
+            { label: "嫩豆腐", emoji: "🫘" },
+            { label: "老豆腐", emoji: "🫘" },
+            { label: "豆干", emoji: "🫘" },
+            { label: "腐竹", emoji: "🫘" },
+            { label: "豆皮", emoji: "🫘" },
+            { label: "香菇", emoji: "🍄" },
+            { label: "杏鲍菇", emoji: "🍄" },
+            { label: "金针菇", emoji: "🍄" },
+            { label: "白玉菇", emoji: "🍄" },
+            { label: "平菇", emoji: "🍄" },
+            { label: "木耳", emoji: "🍄" },
+          ],
+        },
+      ],
+    },
+    {
+      label: "碳水类",
+      emoji: "🍚",
+      subgroups: [
+        {
+          label: "米饭面条类",
+          emoji: "🍚",
+          items: [
+            { label: "米饭", emoji: "🍚" },
+            { label: "面条", emoji: "🍜" },
+            { label: "挂面", emoji: "🍜" },
+            { label: "意面", emoji: "🍝" },
+          ],
+        },
+        {
+          label: "粉面类",
+          emoji: "🍜",
+          items: [
+            { label: "米粉", emoji: "🍜" },
+            { label: "河粉", emoji: "🍜" },
+            { label: "年糕", emoji: "🍡" },
+          ],
+        },
+        {
+          label: "面点类",
+          emoji: "🥟",
+          items: [
+            { label: "饺子皮", emoji: "🥟" },
+            { label: "馄饨皮", emoji: "🥟" },
+            { label: "吐司", emoji: "🍞" },
+            { label: "馒头", emoji: "🥯" },
+            { label: "燕麦", emoji: "🌾" },
+          ],
+        },
+      ],
+    },
+  ],
+  tools: [
+    { label: "炒锅", emoji: "🍳" },
+    { label: "汤锅", emoji: "🍲" },
+    { label: "平底锅", emoji: "🥘" },
+    { label: "电饭煲", emoji: "🍚" },
+    { label: "烤箱", emoji: "🔥" },
+    { label: "空气炸锅", emoji: "🌬️" },
+    { label: "微波炉", emoji: "📡" },
+    { label: "蒸锅", emoji: "♨️" },
+    { label: "刀", emoji: "🔪" },
+    { label: "砧板", emoji: "🪵" },
+    { label: "漏勺", emoji: "🥄" },
+    { label: "打蛋器", emoji: "🥣" },
+    { label: "搅拌机", emoji: "🌀" },
+  ],
+};
+
+const FLAT_INGREDIENTS = PRESETS.ingredientGroups.flatMap((group) =>
+  group.subgroups.flatMap((subgroup) => subgroup.items)
+);
+const INGREDIENT_ORDER = FLAT_INGREDIENTS.map((item) => item.label);
+const INGREDIENT_ORDER_INDEX = Object.fromEntries(
+  INGREDIENT_ORDER.map((label, index) => [label, index])
+);
+const INGREDIENT_GROUP_META = Object.fromEntries(
+  PRESETS.ingredientGroups.flatMap((group) =>
+    group.subgroups.flatMap((subgroup) =>
+      subgroup.items.map((item) => [
+        item.label,
+        {
+          groupLabel: group.label,
+          groupEmoji: group.emoji,
+          subgroupLabel: subgroup.label,
+          subgroupEmoji: subgroup.emoji,
+        },
+      ])
+    )
+  )
+);
+
+const ICON_BY_LABEL = {
+  ingredients: Object.fromEntries(FLAT_INGREDIENTS.map((item) => [item.label, item.emoji])),
+  tools: Object.fromEntries(PRESETS.tools.map((item) => [item.label, item.emoji])),
+};
+
+const state = {
+  ingredients: [],
+  tools: [],
+  suggestedIngredients: [],
+  isLoading: false,
+  xhsItems: [],
+  xhsNotice: "",
+};
+
+let storeCache = null;
+let suggestionRefreshToken = 0;
+
+const ui = {
+  ingredientOptions: document.querySelector("#ingredient-options"),
+  ingredientTags: document.querySelector("#ingredient-tags"),
+  ingredientCount: document.querySelector("#ingredient-count"),
+  ingredientClear: document.querySelector("#ingredient-clear"),
+  ingredientSuggestStatus: document.querySelector("#ingredient-suggest-status"),
+  toolOptions: document.querySelector("#tool-options"),
+  toolTags: document.querySelector("#tool-tags"),
+  toolCount: document.querySelector("#tool-count"),
+  toolClear: document.querySelector("#tool-clear"),
+  generateBtn: document.querySelector("#generate-btn"),
+  searchStatus: document.querySelector("#search-status"),
+  xhsCollectionResults: document.querySelector("#xhs-collection-results"),
+};
+
+function isSelected(type, label) {
+  return state[type].includes(label);
+}
+
+function setStatus(text) {
+  if (ui.searchStatus) ui.searchStatus.textContent = text;
+}
+
+function setIngredientSuggestStatus(text) {
+  if (ui.ingredientSuggestStatus) ui.ingredientSuggestStatus.textContent = text;
+}
+
+function animateIngredientEmojiDrop(sourceButton, emojiText) {
+  return new Promise((resolve) => {
+    if (!sourceButton || !ui.ingredientTags || !emojiText) {
+      resolve();
+      return;
+    }
+    if (typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      resolve();
+      return;
+    }
+
+    const sourceRect = sourceButton.getBoundingClientRect();
+    const targetRect = ui.ingredientTags.getBoundingClientRect();
+    if (!sourceRect.width || !targetRect.width) {
+      resolve();
+      return;
+    }
+
+    const flyer = document.createElement("span");
+    flyer.className = "emoji-flyer";
+    flyer.textContent = emojiText;
+
+    const startX = sourceRect.left + Math.min(20, sourceRect.width * 0.5);
+    const startY = sourceRect.top + sourceRect.height * 0.5 - 8;
+    const endX = targetRect.left + Math.min(30, targetRect.width * 0.25);
+    const endY = targetRect.top + Math.min(30, Math.max(14, targetRect.height * 0.45));
+
+    flyer.style.left = `${startX}px`;
+    flyer.style.top = `${startY}px`;
+    document.body.appendChild(flyer);
+
+    const deltaX = endX - startX;
+    const deltaY = endY - startY;
+    const totalDuration = 760;
+    const hopDuration = 190;
+    const jumpHeight = Math.min(66, Math.max(30, Math.abs(deltaY) * 0.3 + 20));
+    const hopDeltaX = deltaX * 0.18;
+    const startTime = performance.now();
+
+    const easeOutCubic = (t) => 1 - (1 - t) ** 3;
+
+    const frame = (now) => {
+      const elapsed = now - startTime;
+      const clamped = Math.min(elapsed, totalDuration);
+      let x = 0;
+      let y = 0;
+      let scale = 1;
+      let rotate = 0;
+      let opacity = 1;
+
+      if (clamped <= hopDuration) {
+        const u = clamped / hopDuration;
+        const rise = easeOutCubic(u);
+        x = hopDeltaX * rise;
+        y = -jumpHeight * rise;
+        scale = 1 + 0.16 * (1 - u * 0.45);
+        rotate = -12 + 12 * u;
+      } else {
+        const fallDuration = totalDuration - hopDuration;
+        const u = Math.min(1, (clamped - hopDuration) / fallDuration);
+        x = hopDeltaX + (deltaX - hopDeltaX) * u;
+        y = -jumpHeight + (deltaY + jumpHeight) * (u ** 2);
+        scale = 1.06 - 0.2 * u;
+        rotate = 12 * (u - 0.15);
+        if (u > 0.82) {
+          opacity = 1 - (u - 0.82) / 0.18;
+        }
+      }
+
+      flyer.style.transform = `translate(${x}px, ${y}px) scale(${scale}) rotate(${rotate}deg)`;
+      flyer.style.opacity = String(Math.max(0.08, Math.min(1, opacity)));
+
+      if (clamped >= totalDuration) {
+        flyer.remove();
+        resolve();
+        return;
+      }
+      requestAnimationFrame(frame);
+    };
+
+    requestAnimationFrame(frame);
+  });
+}
+
+function createChip(text) {
+  const chip = document.createElement("span");
+  chip.className = "chip";
+  chip.textContent = text;
+  return chip;
+}
+
+function updateGenerateButtonState() {
+  if (!ui.generateBtn) return;
+  ui.generateBtn.disabled = state.ingredients.length === 0 || state.isLoading;
+}
+
+function createOptionButton(type, item) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "option-btn";
+  const selected = isSelected(type, item.label);
+  button.setAttribute("aria-pressed", String(selected));
+  button.setAttribute("aria-label", item.label);
+  if (selected) button.classList.add("active");
+  const suggested =
+    type === "ingredients" && !selected && Array.isArray(state.suggestedIngredients)
+      ? state.suggestedIngredients.includes(item.label)
+      : false;
+  if (suggested) button.classList.add("suggested");
+
+  const text = document.createElement("span");
+  text.className = "option-label";
+  text.textContent = `${item.emoji} ${item.label}`;
+  button.appendChild(text);
+
+  button.addEventListener("click", () => {
+    const list = state[type];
+    const index = list.indexOf(item.label);
+    const afterSelectionChanged = () => {
+      render(type);
+      if (type === "ingredients") {
+        refreshIngredientSuggestions();
+      }
+      if (!state.isLoading && state.xhsItems.length > 0) {
+        setStatus("食材有变化啦，再点一次按钮我就重新帮你匹配。");
+      }
+    };
+
+    if (index >= 0) {
+      list.splice(index, 1);
+      afterSelectionChanged();
+      return;
+    }
+
+    if (type === "ingredients") {
+      if (button.dataset.launching === "1") return;
+      button.dataset.launching = "1";
+      button.classList.add("is-launching");
+      animateIngredientEmojiDrop(button, item.emoji)
+        .catch(() => {})
+        .finally(() => {
+          button.dataset.launching = "0";
+          button.classList.remove("is-launching");
+          if (!list.includes(item.label)) {
+            list.push(item.label);
+          }
+          afterSelectionChanged();
+        });
+      return;
+    }
+
+    list.push(item.label);
+    afterSelectionChanged();
+  });
+
+  return button;
+}
+
+function createSelectedTag(type, labelText) {
+  const tag = document.createElement("div");
+  tag.className = "tag";
+
+  const label = document.createElement("span");
+  const icon = ICON_BY_LABEL[type][labelText] || "✅";
+  label.textContent = `${icon} ${labelText}`;
+
+  const removeButton = document.createElement("button");
+  removeButton.type = "button";
+  removeButton.className = "remove";
+  removeButton.textContent = "";
+  removeButton.setAttribute("aria-label", `取消选择 ${labelText}`);
+  removeButton.addEventListener("click", () => {
+    state[type] = state[type].filter((item) => item !== labelText);
+    render(type);
+    if (type === "ingredients") {
+      refreshIngredientSuggestions();
+    }
+  });
+
+  tag.append(label, removeButton);
+  return tag;
+}
+
+function renderIngredientOptions(container) {
+  const grid = document.createElement("div");
+  grid.className = "ingredient-group-grid";
+
+  PRESETS.ingredientGroups.forEach((group) => {
+    const groupBlock = document.createElement("section");
+    groupBlock.className = "ingredient-group";
+
+    const groupHead = document.createElement("div");
+    groupHead.className = "group-head";
+
+    const groupTitle = document.createElement("h3");
+    groupTitle.className = "group-title";
+    groupTitle.textContent = `${group.emoji} ${group.label}`;
+    groupHead.appendChild(groupTitle);
+
+    const groupItems = group.subgroups.flatMap((subgroup) => subgroup.items);
+    const groupSelectedCount = groupItems.filter((item) => isSelected("ingredients", item.label)).length;
+    const groupCount = document.createElement("span");
+    groupCount.className = "group-count";
+    groupCount.textContent = `${groupSelectedCount}/${groupItems.length}`;
+    groupHead.appendChild(groupCount);
+
+    groupBlock.appendChild(groupHead);
+
+    group.subgroups.forEach((subgroup) => {
+      const subBlock = document.createElement("section");
+      subBlock.className = "ingredient-subgroup";
+
+      const subHead = document.createElement("div");
+      subHead.className = "subgroup-head";
+
+      const subTitle = document.createElement("h4");
+      subTitle.className = "subgroup-title";
+      subTitle.textContent = `${subgroup.emoji} ${subgroup.label}`;
+      subHead.appendChild(subTitle);
+
+      const subSelectedCount = subgroup.items.filter((item) => isSelected("ingredients", item.label)).length;
+      const subCount = document.createElement("span");
+      subCount.className = "subgroup-count";
+      subCount.textContent = `${subSelectedCount}/${subgroup.items.length}`;
+      subHead.appendChild(subCount);
+
+      const options = document.createElement("div");
+      options.className = "option-wrap subgroup-options";
+      subgroup.items.forEach((item) => {
+        options.appendChild(createOptionButton("ingredients", item));
+      });
+
+      subBlock.append(subHead, options);
+      groupBlock.appendChild(subBlock);
+    });
+
+    grid.appendChild(groupBlock);
+  });
+
+  container.innerHTML = "";
+  container.appendChild(grid);
+}
+
+function renderOptions(type, container) {
+  container.innerHTML = "";
+  if (type === "ingredients") {
+    renderIngredientOptions(container);
+    return;
+  }
+
+  PRESETS.tools.forEach((item) => {
+    container.appendChild(createOptionButton(type, item));
+  });
+}
+
+function renderSelected(type, container) {
+  container.innerHTML = "";
+  if (state[type].length === 0) {
+    container.classList.remove("tag-wrap-grouped");
+    const empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = `还没有选择${type === "ingredients" ? "食材" : "厨具"}`;
+    container.appendChild(empty);
+    return;
+  }
+
+  if (type === "ingredients") {
+    container.classList.add("tag-wrap-grouped");
+    const list = [...state.ingredients].sort(
+      (a, b) => (INGREDIENT_ORDER_INDEX[a] ?? 9999) - (INGREDIENT_ORDER_INDEX[b] ?? 9999)
+    );
+
+    PRESETS.ingredientGroups.forEach((group) => {
+      const groupItems = list.filter(
+        (label) => INGREDIENT_GROUP_META[label] && INGREDIENT_GROUP_META[label].groupLabel === group.label
+      );
+      if (groupItems.length === 0) return;
+
+      const block = document.createElement("section");
+      block.className = "selected-group";
+
+      const head = document.createElement("div");
+      head.className = "selected-group-head";
+
+      const title = document.createElement("p");
+      title.className = "selected-group-title";
+      title.textContent = `${group.emoji} ${group.label}`;
+      head.appendChild(title);
+
+      const count = document.createElement("span");
+      count.className = "selected-group-count";
+      count.textContent = `${groupItems.length}`;
+      head.appendChild(count);
+
+      const tags = document.createElement("div");
+      tags.className = "selected-group-tags";
+      groupItems.forEach((labelText) => {
+        tags.appendChild(createSelectedTag("ingredients", labelText));
+      });
+
+      block.append(head, tags);
+      container.appendChild(block);
+    });
+
+    const unknown = list.filter((label) => !INGREDIENT_GROUP_META[label]);
+    if (unknown.length > 0) {
+      const block = document.createElement("section");
+      block.className = "selected-group";
+
+      const head = document.createElement("div");
+      head.className = "selected-group-head";
+
+      const title = document.createElement("p");
+      title.className = "selected-group-title";
+      title.textContent = "📦 其他";
+      head.appendChild(title);
+
+      const count = document.createElement("span");
+      count.className = "selected-group-count";
+      count.textContent = `${unknown.length}`;
+      head.appendChild(count);
+
+      const tags = document.createElement("div");
+      tags.className = "selected-group-tags";
+      unknown.forEach((labelText) => {
+        tags.appendChild(createSelectedTag("ingredients", labelText));
+      });
+
+      block.append(head, tags);
+      container.appendChild(block);
+    }
+
+    return;
+  }
+
+  container.classList.remove("tag-wrap-grouped");
+  const list = state[type];
+
+  list.forEach((labelText) => {
+    container.appendChild(createSelectedTag(type, labelText));
+  });
+}
+
+function render(type) {
+  const optionsEl = type === "ingredients" ? ui.ingredientOptions : ui.toolOptions;
+  const tagsEl = type === "ingredients" ? ui.ingredientTags : ui.toolTags;
+  const countEl = type === "ingredients" ? ui.ingredientCount : ui.toolCount;
+  const clearEl = type === "ingredients" ? ui.ingredientClear : ui.toolClear;
+
+  if (!optionsEl || !tagsEl || !countEl || !clearEl) return;
+
+  renderOptions(type, optionsEl);
+  renderSelected(type, tagsEl);
+  countEl.textContent = `${state[type].length} 项`;
+  clearEl.disabled = state[type].length === 0 || state.isLoading;
+  updateGenerateButtonState();
+}
+
+function parseStoreLoadedTime(storeData) {
+  if (!storeData || !storeData.loadedAt) return "";
+  const date = new Date(storeData.loadedAt);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleString();
+}
+
+function intersect(listA, listB) {
+  const set = new Set(listB || []);
+  return (listA || []).filter((item) => set.has(item));
+}
+
+function splitMarkdownRow(line) {
+  const value = String(line || "").trim();
+  if (!value.startsWith("|")) return [];
+  return value
+    .replace(/^\|/, "")
+    .replace(/\|$/, "")
+    .split("|")
+    .map((cell) => cell.trim());
+}
+
+function parseMarkdownLink(cellText) {
+  const linkTextMatch = String(cellText || "").match(/\[([^\]]+)\]/);
+  const linkUrlMatch = String(cellText || "").match(/\((https?:\/\/[^)\s]+)\)/);
+  if (!linkUrlMatch) return null;
+  return {
+    text: linkTextMatch ? linkTextMatch[1].trim() : "查看链接",
+    url: linkUrlMatch[1].trim(),
+  };
+}
+
+function isBilibiliUrl(url) {
+  return /^https?:\/\/(?:www\.)?bilibili\.com\/video\/.+/i.test(String(url || "").trim());
+}
+
+function splitIngredients(value) {
+  const raw = String(value || "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!raw) return [];
+
+  return raw
+    .split(/[、,，/+\s]+/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+function sortIngredientsForMatch(ingredients) {
+  return [...ingredients].sort((a, b) => {
+    const indexA = INGREDIENT_ORDER_INDEX[a];
+    const indexB = INGREDIENT_ORDER_INDEX[b];
+    const safeA = Number.isInteger(indexA) ? indexA : 9999;
+    const safeB = Number.isInteger(indexB) ? indexB : 9999;
+    if (safeA !== safeB) return safeA - safeB;
+    return String(a).localeCompare(String(b), "zh-CN");
+  });
+}
+
+function buildComboKey(ingredients) {
+  return sortIngredientsForMatch(Array.from(new Set(ingredients))).join("|");
+}
+
+function normalizeUrlForDedupe(rawUrl) {
+  const text = String(rawUrl || "").trim();
+  if (!text) return "";
+  try {
+    const parsed = new URL(text);
+    const path = parsed.pathname.replace(/\/+$/, "");
+    return `${parsed.origin}${path}`;
+  } catch {
+    return text.replace(/[?#].*$/, "").replace(/\/+$/, "");
+  }
+}
+
+function extractBilibiliVideoDedupeKey(rawUrl) {
+  const text = String(rawUrl || "").trim();
+  if (!text) return "";
+
+  try {
+    const parsed = new URL(text);
+    const hostname = String(parsed.hostname || "").toLowerCase();
+    if (!hostname.endsWith("bilibili.com")) return "";
+
+    const pathname = String(parsed.pathname || "");
+    const bvMatchInPath = pathname.match(/\/video\/(BV[0-9A-Za-z]+)/i);
+    if (bvMatchInPath && bvMatchInPath[1]) {
+      return `bili:BV:${String(bvMatchInPath[1]).toUpperCase()}`;
+    }
+
+    const avMatchInPath = pathname.match(/\/video\/av(\d+)/i);
+    if (avMatchInPath && avMatchInPath[1]) {
+      return `bili:AV:${avMatchInPath[1]}`;
+    }
+
+    const paramsByLowerKey = new Map();
+    parsed.searchParams.forEach((value, key) => {
+      const normalizedKey = String(key || "").toLowerCase();
+      const normalizedValue = String(value || "").trim();
+      if (!normalizedKey || !normalizedValue || paramsByLowerKey.has(normalizedKey)) return;
+      paramsByLowerKey.set(normalizedKey, normalizedValue);
+    });
+
+    const bvid = paramsByLowerKey.get("bvid");
+    const bvidMatch = String(bvid || "").match(/^(BV[0-9A-Za-z]+)$/i);
+    if (bvidMatch && bvidMatch[1]) {
+      return `bili:BV:${String(bvidMatch[1]).toUpperCase()}`;
+    }
+
+    const aidRaw = paramsByLowerKey.get("aid") || paramsByLowerKey.get("av") || paramsByLowerKey.get("oid");
+    const aidMatch = String(aidRaw || "").match(/^(\d+)$/);
+    if (aidMatch && aidMatch[1]) {
+      return `bili:AV:${aidMatch[1]}`;
+    }
+
+    return "";
+  } catch {
+    return "";
+  }
+}
+
+function dedupeItemsByLink(items) {
+  const seen = new Set();
+  const result = [];
+  (Array.isArray(items) ? items : []).forEach((item) => {
+    const bilibiliVideoKey = extractBilibiliVideoDedupeKey(item && item.url);
+    const dedupeKey =
+      bilibiliVideoKey ||
+      normalizeUrlForDedupe(item && item.url) ||
+      `${String(item && item.title || "").trim()}||${String(item && item.type || "").trim()}||${String(
+        (item && item.ingredients || []).join("|")
+      ).trim()}`;
+    if (!dedupeKey || seen.has(dedupeKey)) return;
+    seen.add(dedupeKey);
+    result.push(item);
+  });
+  return result;
+}
+
+function setSuggestedIngredients(nextList) {
+  const next = sortIngredientsForMatch(Array.from(new Set(nextList || [])));
+  const current = Array.isArray(state.suggestedIngredients) ? state.suggestedIngredients : [];
+  if (current.length === next.length && current.every((item, index) => item === next[index])) {
+    return false;
+  }
+  state.suggestedIngredients = next;
+  return true;
+}
+
+function computeSuggestedIngredients(selectedIngredients, combos) {
+  if (!Array.isArray(selectedIngredients) || selectedIngredients.length === 0) return [];
+  const selectedSet = new Set(selectedIngredients);
+  const suggestions = new Set();
+
+  (Array.isArray(combos) ? combos : []).forEach((combo) => {
+    const required = Array.isArray(combo.requiredIngredients) ? combo.requiredIngredients : [];
+    if (required.length === 0) return;
+    const containsAllSelected = selectedIngredients.every((ingredient) => required.includes(ingredient));
+    if (!containsAllSelected) return;
+    required.forEach((ingredient) => {
+      if (!selectedSet.has(ingredient) && ICON_BY_LABEL.ingredients[ingredient]) {
+        suggestions.add(ingredient);
+      }
+    });
+  });
+
+  return sortIngredientsForMatch([...suggestions]);
+}
+
+async function refreshIngredientSuggestions() {
+  const requestToken = ++suggestionRefreshToken;
+  const selectedIngredients = [...state.ingredients];
+
+  if (selectedIngredients.length === 0) {
+    const changed = setSuggestedIngredients([]);
+    setIngredientSuggestStatus("选中食材后，我会把能搭配的食材悄悄发亮提示你。");
+    if (changed) render("ingredients");
+    return;
+  }
+
+  setIngredientSuggestStatus("我在帮你找能搭配的食材...");
+
+  let timeoutId;
+  try {
+    const controller = new AbortController();
+    timeoutId = setTimeout(() => controller.abort(), 8_000);
+    const storeData = await loadStore(controller.signal);
+    if (requestToken !== suggestionRefreshToken) return;
+
+    const suggestions = computeSuggestedIngredients(selectedIngredients, storeData.combos).filter(
+      (ingredient) => !selectedIngredients.includes(ingredient)
+    );
+    const changed = setSuggestedIngredients(suggestions);
+    if (suggestions.length > 0) {
+      setIngredientSuggestStatus(`给你标亮了 ${suggestions.length} 个搭配食材，点点看。`);
+    } else {
+      setIngredientSuggestStatus("这组食材暂时没有更多搭配提示。");
+    }
+    if (changed) render("ingredients");
+  } catch (error) {
+    if (requestToken !== suggestionRefreshToken) return;
+    const changed = setSuggestedIngredients([]);
+    if (error && error.name === "AbortError") {
+      setIngredientSuggestStatus("搭配提示加载有点慢，稍后再试一次。");
+    } else {
+      setIngredientSuggestStatus("搭配提示暂时读取失败，稍后再试。");
+    }
+    if (changed) render("ingredients");
+  } finally {
+    if (timeoutId) clearTimeout(timeoutId);
+  }
+}
+
+function parseComboIngredientsFromHeading(headingText) {
+  const title = String(headingText || "").trim();
+  const match = title.match(/搭配[^：:]*[：:]\s*(.+)$/);
+  if (!match) return [];
+  return String(match[1] || "")
+    .split(/\s*\+\s*/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+function parseDishLinksMarkdown(markdownText) {
+  const lines = String(markdownText || "").split(/\r?\n/);
+  const combosByKey = new Map();
+  const dedupeItemKey = new Set();
+  let currentH2 = "";
+  let currentH3 = "";
+  let rowSerial = 0;
+
+  lines.forEach((rawLine) => {
+    const line = String(rawLine || "").trim();
+    const h2Match = line.match(/^##\s+\d+\.\s*(.+)$/);
+    if (h2Match) {
+      currentH2 = h2Match[1].trim();
+      currentH3 = "";
+      return;
+    }
+    const h3Match = line.match(/^###\s+\d+\.\d+\s*(.+)$/);
+    if (h3Match) {
+      currentH3 = h3Match[1].trim();
+      return;
+    }
+
+    if (!line.startsWith("|")) return;
+
+    const cells = splitMarkdownRow(line);
+    if (cells.length < 5) return;
+    if (cells[0] === "序号" || /^-+$/.test(cells[0])) return;
+
+    const link = parseMarkdownLink(cells[4]);
+    if (!link || !link.url) return;
+
+    const parsedIngredients = splitIngredients(cells[3]);
+    const headingIngredients = parseComboIngredientsFromHeading(currentH2);
+    const candidateIngredients =
+      parsedIngredients.length > 0
+        ? parsedIngredients
+        : headingIngredients.length > 0
+          ? headingIngredients
+          : [];
+    if (candidateIngredients.length === 0) return;
+
+    const requiredIngredients = sortIngredientsForMatch(Array.from(new Set(candidateIngredients)));
+    const comboKey = buildComboKey(requiredIngredients);
+    if (!comboKey) return;
+
+    const comboSection = currentH3 || currentH2 || "文档表格";
+    let combo = combosByKey.get(comboKey);
+    if (!combo) {
+      combo = {
+        sectionTitle: comboSection,
+        comboName: requiredIngredients.join(" + "),
+        requiredIngredients,
+        items: [],
+        _firstSeen: rowSerial,
+      };
+      combosByKey.set(comboKey, combo);
+    }
+
+    const title = cells[2] || "做法参考";
+    const type = cells[1] || "资料";
+    const itemKey = `${comboKey}||${type}||${title}||${link.url}`;
+    if (dedupeItemKey.has(itemKey)) return;
+    dedupeItemKey.add(itemKey);
+
+    rowSerial += 1;
+    combo.items.push({
+      order: Number.parseInt(cells[0], 10) || combo.items.length + 1,
+      type,
+      title,
+      ingredients: requiredIngredients,
+      requiredIngredients: [...requiredIngredients],
+      comboName: combo.comboName,
+      comboTitle: combo.sectionTitle,
+      sectionTitle: comboSection,
+      url: link.url,
+      linkText: link.text || "查看链接",
+      _rowSerial: rowSerial,
+    });
+  });
+
+  const combos = Array.from(combosByKey.values())
+    .filter((combo) => Array.isArray(combo.items) && combo.items.length > 0)
+    .sort((a, b) => (a._firstSeen || 0) - (b._firstSeen || 0));
+
+  return {
+    combos,
+    items: combos.flatMap((combo) => combo.items),
+  };
+}
+
+function parseDirectProteinTutorialMarkdown(markdownText, config = {}) {
+  const proteinLabel = String(config.proteinLabel || "").trim();
+  const fallbackSection = String(config.fallbackSection || `${proteinLabel}搭配`).trim();
+  const fallbackTitle = String(config.fallbackTitle || `${proteinLabel}教程`).trim();
+  if (!proteinLabel) {
+    return {
+      combos: [],
+      items: [],
+    };
+  }
+
+  const lines = String(markdownText || "").split(/\r?\n/);
+  const combosByKey = new Map();
+  const dedupeItemKey = new Set();
+  let currentH2 = "";
+  let currentH3 = "";
+  let rowSerial = 0;
+
+  lines.forEach((rawLine) => {
+    const line = String(rawLine || "").trim();
+    const h2Match = line.match(/^##\s+\d+\.\s*(.+)$/);
+    if (h2Match) {
+      currentH2 = h2Match[1].trim();
+      currentH3 = "";
+      return;
+    }
+    const h3Match = line.match(/^###\s+\d+\.\d+\s*(.+)$/);
+    if (h3Match) {
+      currentH3 = h3Match[1].trim();
+      return;
+    }
+
+    if (!line.startsWith("|")) return;
+
+    const cells = splitMarkdownRow(line);
+    if (cells.length < 8) return;
+    if (cells[0] === "序号" || /^-+$/.test(cells[0])) return;
+
+    const allUrls = [...line.matchAll(/https?:\/\/[^)\s]+/g)].map((match) => match[0].trim());
+    const bilibiliUrl = allUrls.find((url) => isBilibiliUrl(url));
+    if (!bilibiliUrl) return;
+    const bilibiliLink = {
+      text: "查看视频",
+      url: bilibiliUrl,
+    };
+
+    const freshIngredients = splitIngredients(cells[1]);
+    const requiredIngredients = sortIngredientsForMatch(Array.from(new Set([proteinLabel, ...freshIngredients])));
+    if (requiredIngredients.length === 0) return;
+
+    const comboKey = buildComboKey(requiredIngredients);
+    if (!comboKey) return;
+
+    const comboSection = currentH3 || currentH2 || fallbackSection;
+    let combo = combosByKey.get(comboKey);
+    if (!combo) {
+      combo = {
+        sectionTitle: comboSection,
+        comboName: requiredIngredients.join(" + "),
+        requiredIngredients,
+        items: [],
+        _firstSeen: rowSerial,
+      };
+      combosByKey.set(comboKey, combo);
+    }
+
+    const title = String(cells[2] || "").trim() || fallbackTitle;
+    const itemKey = `${comboKey}||${title}||${normalizeUrlForDedupe(bilibiliLink.url)}`;
+    if (dedupeItemKey.has(itemKey)) return;
+    dedupeItemKey.add(itemKey);
+
+    rowSerial += 1;
+    combo.items.push({
+      order: Number.parseInt(cells[0], 10) || combo.items.length + 1,
+      type: "B站视频",
+      title,
+      ingredients: [...requiredIngredients],
+      requiredIngredients: [...requiredIngredients],
+      comboName: combo.comboName,
+      comboTitle: combo.sectionTitle,
+      sectionTitle: comboSection,
+      url: bilibiliLink.url,
+      linkText: "查看视频",
+      _rowSerial: rowSerial,
+    });
+  });
+
+  const combos = Array.from(combosByKey.values())
+    .map((combo) => ({
+      ...combo,
+      items: dedupeItemsByLink(combo.items),
+    }))
+    .filter((combo) => Array.isArray(combo.items) && combo.items.length > 0)
+    .sort((a, b) => (a._firstSeen || 0) - (b._firstSeen || 0));
+
+  return {
+    combos,
+    items: combos.flatMap((combo) => combo.items),
+  };
+}
+
+function parseChickenBreastDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "鸡胸肉",
+    fallbackSection: "鸡胸肉搭配",
+    fallbackTitle: "鸡胸肉教程",
+  });
+}
+
+function parseChickenThighDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "鸡腿肉",
+    fallbackSection: "鸡腿肉搭配",
+    fallbackTitle: "鸡腿肉教程",
+  });
+}
+
+function parseChickenWingDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "鸡翅",
+    fallbackSection: "鸡翅搭配",
+    fallbackTitle: "鸡翅教程",
+  });
+}
+
+function parseDuckBreastDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "鸭胸肉",
+    fallbackSection: "鸭胸肉搭配",
+    fallbackTitle: "鸭胸肉教程",
+  });
+}
+
+function parseLuncheonMeatDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "午餐肉",
+    fallbackSection: "午餐肉搭配",
+    fallbackTitle: "午餐肉教程",
+  });
+}
+
+function parseMincedMeatDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "肉末",
+    fallbackSection: "肉末搭配",
+    fallbackTitle: "肉末教程",
+  });
+}
+
+function parsePorkBellyDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "五花肉",
+    fallbackSection: "五花肉搭配",
+    fallbackTitle: "五花肉教程",
+  });
+}
+
+function parsePorkDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "猪肉",
+    fallbackSection: "猪肉搭配",
+    fallbackTitle: "猪肉教程",
+  });
+}
+
+function parsePorkTenderloinDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "里脊肉",
+    fallbackSection: "里脊肉搭配",
+    fallbackTitle: "里脊肉教程",
+  });
+}
+
+function parseBeefDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "牛肉",
+    fallbackSection: "牛肉搭配",
+    fallbackTitle: "牛肉教程",
+  });
+}
+
+function parseRibsDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "排骨",
+    fallbackSection: "排骨搭配",
+    fallbackTitle: "排骨教程",
+  });
+}
+
+function parseSausageDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "腊肠",
+    fallbackSection: "腊肠搭配",
+    fallbackTitle: "腊肠教程",
+  });
+}
+
+function parseShrimpDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "虾仁",
+    fallbackSection: "虾仁搭配",
+    fallbackTitle: "虾仁教程",
+  });
+}
+
+function parseFishFilletDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "鱼片",
+    fallbackSection: "鱼片搭配",
+    fallbackTitle: "鱼片教程",
+  });
+}
+
+function parseSalmonDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "三文鱼",
+    fallbackSection: "三文鱼搭配",
+    fallbackTitle: "三文鱼教程",
+  });
+}
+
+function parseCodDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "鳕鱼",
+    fallbackSection: "鳕鱼搭配",
+    fallbackTitle: "鳕鱼教程",
+  });
+}
+
+function parseHairtailDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "带鱼",
+    fallbackSection: "带鱼搭配",
+    fallbackTitle: "带鱼教程",
+  });
+}
+
+function parseClamDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "蛤蜊",
+    fallbackSection: "蛤蜊搭配",
+    fallbackTitle: "蛤蜊教程",
+  });
+}
+
+function parseSquidDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "鱿鱼",
+    fallbackSection: "鱿鱼搭配",
+    fallbackTitle: "鱿鱼教程",
+  });
+}
+
+function parseScallopDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "扇贝",
+    fallbackSection: "扇贝搭配",
+    fallbackTitle: "扇贝教程",
+  });
+}
+
+function parseRiceCakesDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "年糕",
+    fallbackSection: "年糕搭配",
+    fallbackTitle: "年糕教程",
+  });
+}
+
+function parseDumplingWrapperDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "饺子皮",
+    fallbackSection: "饺子皮搭配",
+    fallbackTitle: "饺子皮教程",
+  });
+}
+
+function parseWontonWrapperDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "馄饨皮",
+    fallbackSection: "馄饨皮搭配",
+    fallbackTitle: "馄饨皮教程",
+  });
+}
+
+function parseToastDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "吐司",
+    fallbackSection: "吐司搭配",
+    fallbackTitle: "吐司教程",
+  });
+}
+
+function parseMantouDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "馒头",
+    fallbackSection: "馒头搭配",
+    fallbackTitle: "馒头教程",
+  });
+}
+
+function parseOatsDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "燕麦",
+    fallbackSection: "燕麦搭配",
+    fallbackTitle: "燕麦教程",
+  });
+}
+
+function parseRiceDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "米饭",
+    fallbackSection: "米饭搭配",
+    fallbackTitle: "米饭教程",
+  });
+}
+
+function parseNoodlesDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "面条",
+    fallbackSection: "面条搭配",
+    fallbackTitle: "面条教程",
+  });
+}
+
+function parseDriedNoodlesDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "挂面",
+    fallbackSection: "挂面搭配",
+    fallbackTitle: "挂面教程",
+  });
+}
+
+function parsePastaDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "意面",
+    fallbackSection: "意面搭配",
+    fallbackTitle: "意面教程",
+  });
+}
+
+function parseRiceNoodlesDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "米粉",
+    fallbackSection: "米粉搭配",
+    fallbackTitle: "米粉教程",
+  });
+}
+
+function parseFlatRiceNoodlesDirectMarkdown(markdownText) {
+  return parseDirectProteinTutorialMarkdown(markdownText, {
+    proteinLabel: "河粉",
+    fallbackSection: "河粉搭配",
+    fallbackTitle: "河粉教程",
+  });
+}
+
+const DIRECT_TUTORIAL_SOURCES = [
+  {
+    path: "/beef-direct-tutorial-links.md",
+    proteinLabel: "牛肉",
+    parser: parseBeefDirectMarkdown,
+  },
+  {
+    path: "/chicken-breast-direct-tutorial-links.md",
+    proteinLabel: "鸡胸肉",
+    parser: parseChickenBreastDirectMarkdown,
+  },
+  {
+    path: "/chicken-thigh-direct-tutorial-links.md",
+    proteinLabel: "鸡腿肉",
+    parser: parseChickenThighDirectMarkdown,
+  },
+  {
+    path: "/chicken-wing-direct-tutorial-links.md",
+    proteinLabel: "鸡翅",
+    parser: parseChickenWingDirectMarkdown,
+  },
+  {
+    path: "/duck-breast-direct-tutorial-links.md",
+    proteinLabel: "鸭胸肉",
+    parser: parseDuckBreastDirectMarkdown,
+  },
+  {
+    path: "/luncheon-meat-direct-tutorial-links.md",
+    proteinLabel: "午餐肉",
+    parser: parseLuncheonMeatDirectMarkdown,
+  },
+  {
+    path: "/minced-meat-direct-tutorial-links.md",
+    proteinLabel: "肉末",
+    parser: parseMincedMeatDirectMarkdown,
+  },
+  {
+    path: "/pork-belly-direct-tutorial-links.md",
+    proteinLabel: "五花肉",
+    parser: parsePorkBellyDirectMarkdown,
+  },
+  {
+    path: "/pork-direct-tutorial-links.md",
+    proteinLabel: "猪肉",
+    parser: parsePorkDirectMarkdown,
+  },
+  {
+    path: "/pork-tenderloin-direct-tutorial-links.md",
+    proteinLabel: "里脊肉",
+    parser: parsePorkTenderloinDirectMarkdown,
+  },
+  {
+    path: "/ribs-direct-tutorial-links.md",
+    proteinLabel: "排骨",
+    parser: parseRibsDirectMarkdown,
+  },
+  {
+    path: "/sausage-direct-tutorial-links.md",
+    proteinLabel: "腊肠",
+    parser: parseSausageDirectMarkdown,
+  },
+  {
+    path: "/shrimp-direct-tutorial-links.md",
+    proteinLabel: "虾仁",
+    parser: parseShrimpDirectMarkdown,
+  },
+  {
+    path: "/fish-fillet-direct-tutorial-links.md",
+    proteinLabel: "鱼片",
+    parser: parseFishFilletDirectMarkdown,
+  },
+  {
+    path: "/salmon-direct-tutorial-links.md",
+    proteinLabel: "三文鱼",
+    parser: parseSalmonDirectMarkdown,
+  },
+  {
+    path: "/cod-direct-tutorial-links.md",
+    proteinLabel: "鳕鱼",
+    parser: parseCodDirectMarkdown,
+  },
+  {
+    path: "/hairtail-direct-tutorial-links.md",
+    proteinLabel: "带鱼",
+    parser: parseHairtailDirectMarkdown,
+  },
+  {
+    path: "/clam-direct-tutorial-links.md",
+    proteinLabel: "蛤蜊",
+    parser: parseClamDirectMarkdown,
+  },
+  {
+    path: "/squid-direct-tutorial-links.md",
+    proteinLabel: "鱿鱼",
+    parser: parseSquidDirectMarkdown,
+  },
+  {
+    path: "/scallop-direct-tutorial-links.md",
+    proteinLabel: "扇贝",
+    parser: parseScallopDirectMarkdown,
+  },
+  {
+    path: "/rice-cakes-direct-tutorial-links.md",
+    proteinLabel: "年糕",
+    parser: parseRiceCakesDirectMarkdown,
+  },
+  {
+    path: "/dumpling-wrapper-direct-tutorial-links.md",
+    proteinLabel: "饺子皮",
+    parser: parseDumplingWrapperDirectMarkdown,
+  },
+  {
+    path: "/wonton-wrapper-direct-tutorial-links.md",
+    proteinLabel: "馄饨皮",
+    parser: parseWontonWrapperDirectMarkdown,
+  },
+  {
+    path: "/toast-direct-tutorial-links.md",
+    proteinLabel: "吐司",
+    parser: parseToastDirectMarkdown,
+  },
+  {
+    path: "/mantou-direct-tutorial-links.md",
+    proteinLabel: "馒头",
+    parser: parseMantouDirectMarkdown,
+  },
+  {
+    path: "/oats-direct-tutorial-links.md",
+    proteinLabel: "燕麦",
+    parser: parseOatsDirectMarkdown,
+  },
+  {
+    path: "/rice-direct-tutorial-links.md",
+    proteinLabel: "米饭",
+    parser: parseRiceDirectMarkdown,
+  },
+  {
+    path: "/noodles-direct-tutorial-links.md",
+    proteinLabel: "面条",
+    parser: parseNoodlesDirectMarkdown,
+  },
+  {
+    path: "/dried-noodles-direct-tutorial-links.md",
+    proteinLabel: "挂面",
+    parser: parseDriedNoodlesDirectMarkdown,
+  },
+  {
+    path: "/pasta-direct-tutorial-links.md",
+    proteinLabel: "意面",
+    parser: parsePastaDirectMarkdown,
+  },
+  {
+    path: "/rice-noodles-direct-tutorial-links.md",
+    proteinLabel: "米粉",
+    parser: parseRiceNoodlesDirectMarkdown,
+  },
+  {
+    path: "/flat-rice-noodles-direct-tutorial-links.md",
+    proteinLabel: "河粉",
+    parser: parseFlatRiceNoodlesDirectMarkdown,
+  },
+];
+
+const DIRECT_VIDEO_ONLY_PROTEINS = new Set(DIRECT_TUTORIAL_SOURCES.map((source) => source.proteinLabel));
+
+function mergeParsedStores(parsedStores) {
+  const comboMap = new Map();
+  let serial = 0;
+
+  (Array.isArray(parsedStores) ? parsedStores : []).forEach((store) => {
+    const combos = Array.isArray(store && store.combos) ? store.combos : [];
+    combos.forEach((combo) => {
+      const requiredIngredients = sortIngredientsForMatch(
+        Array.from(new Set(Array.isArray(combo.requiredIngredients) ? combo.requiredIngredients : []))
+      );
+      if (requiredIngredients.length === 0) return;
+
+      const comboKey = buildComboKey(requiredIngredients);
+      if (!comboKey) return;
+
+      let mergedCombo = comboMap.get(comboKey);
+      if (!mergedCombo) {
+        mergedCombo = {
+          sectionTitle: combo.sectionTitle || "文档表格",
+          comboName: requiredIngredients.join(" + "),
+          requiredIngredients,
+          items: [],
+          _firstSeen: serial++,
+        };
+        comboMap.set(comboKey, mergedCombo);
+      }
+
+      const items = Array.isArray(combo.items) ? combo.items : [];
+      items.forEach((item) => {
+        mergedCombo.items.push({
+          ...item,
+          ingredients:
+            Array.isArray(item.ingredients) && item.ingredients.length > 0
+              ? sortIngredientsForMatch(Array.from(new Set(item.ingredients)))
+              : [...requiredIngredients],
+          requiredIngredients: [...requiredIngredients],
+          comboName: mergedCombo.comboName,
+          comboTitle: item.comboTitle || combo.comboTitle || combo.sectionTitle || mergedCombo.sectionTitle,
+          sectionTitle: item.sectionTitle || combo.sectionTitle || mergedCombo.sectionTitle,
+        });
+      });
+    });
+  });
+
+  const combos = Array.from(comboMap.values())
+    .map((combo) => {
+      const dedupedItems = dedupeItemsByLink(combo.items);
+      const enforceBilibiliOnly =
+        Array.isArray(combo.requiredIngredients) &&
+        combo.requiredIngredients.some((ingredient) => DIRECT_VIDEO_ONLY_PROTEINS.has(ingredient));
+      const finalItems = enforceBilibiliOnly
+        ? dedupedItems.filter((item) => isBilibiliUrl(item.url))
+        : dedupedItems;
+      return {
+        ...combo,
+        items: finalItems,
+      };
+    })
+    .filter((combo) => combo.items.length > 0)
+    .sort((a, b) => (a._firstSeen || 0) - (b._firstSeen || 0));
+
+  return {
+    combos,
+    items: combos.flatMap((combo) => combo.items),
+  };
+}
+
+function buildMatches(storeData) {
+  const selectedIngredients = Array.from(new Set(state.ingredients));
+  const selectedSet = new Set(selectedIngredients);
+  const combos = Array.isArray(storeData.combos) ? storeData.combos : [];
+
+  const strictMatches = combos
+    .map((combo) => {
+      const required = Array.isArray(combo.requiredIngredients) ? combo.requiredIngredients : [];
+      if (required.length === 0) return null;
+      const hasAllSelected = selectedIngredients.every((ingredient) => required.includes(ingredient));
+      if (!hasAllSelected) return null;
+      const extraRequiredIngredients = required.filter((ingredient) => !selectedSet.has(ingredient));
+      return {
+        ...combo,
+        _extraRequiredIngredients: extraRequiredIngredients,
+      };
+    })
+    .filter(Boolean)
+    .sort((a, b) => {
+      if (a._extraRequiredIngredients.length !== b._extraRequiredIngredients.length) {
+        return a._extraRequiredIngredients.length - b._extraRequiredIngredients.length;
+      }
+      return String(a.comboName || "").localeCompare(String(b.comboName || ""), "zh-CN");
+    });
+
+  const items = strictMatches
+    .flatMap((combo) =>
+      (Array.isArray(combo.items) ? combo.items : [])
+        .slice()
+        .sort((a, b) => (a.order || 0) - (b.order || 0))
+        .map((item) => {
+          const baseIngredients =
+            Array.isArray(item.ingredients) && item.ingredients.length > 0
+              ? item.ingredients
+              : Array.isArray(combo.requiredIngredients)
+                ? combo.requiredIngredients
+                : [];
+          const hitIngredients = intersect(selectedIngredients, baseIngredients);
+          return {
+            ...item,
+            _hitIngredients: hitIngredients,
+            _comboExtraRequiredIngredients: combo._extraRequiredIngredients,
+          };
+        })
+    )
+    .slice(0, 40);
+
+  const uniqueItems = dedupeItemsByLink(items);
+
+  return {
+    items: uniqueItems,
+    strictComboCount: strictMatches.length,
+  };
+}
+
+function buildCoverageHint(storeData) {
+  const combos = Array.isArray(storeData.combos) ? storeData.combos : [];
+  const coveredIngredients = new Set(
+    combos.flatMap((combo) => (Array.isArray(combo.requiredIngredients) ? combo.requiredIngredients : []))
+  );
+  const missing = state.ingredients.filter((ingredient) => !coveredIngredients.has(ingredient));
+  if (missing.length === 0) return "";
+  return `文档暂未覆盖：${missing.join("、")}`;
+}
+
+async function loadStore(signal, options = {}) {
+  const { forceRefresh = false } = options;
+  if (storeCache && !forceRefresh) {
+    return storeCache;
+  }
+  const [baseResponse, ...directResponses] = await Promise.all([
+    fetch("/protein-vegetable-dish-links.md", { signal, cache: "no-store" }),
+    ...DIRECT_TUTORIAL_SOURCES.map((source) => fetch(source.path, { signal, cache: "no-store" })),
+  ]);
+  if (!baseResponse.ok) {
+    throw new Error(`文档加载失败 (/protein-vegetable-dish-links.md, ${baseResponse.status})`);
+  }
+  directResponses.forEach((response, index) => {
+    if (response.ok) return;
+    const source = DIRECT_TUTORIAL_SOURCES[index];
+    throw new Error(`文档加载失败 (${source.path}, ${response.status})`);
+  });
+
+  const [baseMarkdownText, ...directMarkdownTexts] = await Promise.all([
+    baseResponse.text(),
+    ...directResponses.map((response) => response.text()),
+  ]);
+  const baseData = parseDishLinksMarkdown(baseMarkdownText);
+  const directData = directMarkdownTexts.map((markdownText, index) =>
+    DIRECT_TUTORIAL_SOURCES[index].parser(markdownText)
+  );
+  const mergedData = mergeParsedStores([baseData, ...directData]);
+  if (!Array.isArray(mergedData.items) || mergedData.items.length === 0) {
+    throw new Error("文档格式错误：未解析到可用条目");
+  }
+
+  storeCache = {
+    ...mergedData,
+    loadedAt: new Date().toISOString(),
+  };
+  return storeCache;
+}
+
+function createResultCard(item) {
+  const card = document.createElement("article");
+  card.className = "recipe-card";
+
+  const body = document.createElement("div");
+  body.className = "recipe-body";
+
+  const title = document.createElement("h3");
+  title.className = "recipe-title";
+  title.textContent = item.title || "做法笔记";
+  body.appendChild(title);
+
+  const meta = document.createElement("div");
+  meta.className = "recipe-meta";
+  const ingredients = Array.isArray(item.ingredients)
+    ? item.ingredients
+    : Array.isArray(item.requiredIngredients)
+      ? item.requiredIngredients
+      : item._hitIngredients || [];
+  meta.appendChild(createChip(`对应食材：${ingredients.join("、")}`));
+  if (item.type) {
+    meta.appendChild(createChip(`类型：${item.type}`));
+  }
+  if (item.sectionTitle) {
+    meta.appendChild(createChip(`分组：${item.sectionTitle}`));
+  }
+  body.appendChild(meta);
+
+  const link = document.createElement("a");
+  link.className = "source-link";
+  link.href = item.url;
+  link.target = "_blank";
+  link.rel = "noreferrer noopener";
+  link.textContent = item.linkText || "查看链接";
+  body.appendChild(link);
+
+  card.appendChild(body);
+  return card;
+}
+
+function renderResults() {
+  if (!ui.xhsCollectionResults) return;
+
+  ui.xhsCollectionResults.innerHTML = "";
+
+  if (!Array.isArray(state.xhsItems) || state.xhsItems.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = "这组食材我暂时没找到合适做法，换个组合再试试。";
+    ui.xhsCollectionResults.appendChild(empty);
+    return;
+  }
+
+  state.xhsItems.forEach((item) => {
+    ui.xhsCollectionResults.appendChild(createResultCard(item));
+  });
+}
+
+async function generate() {
+  if (state.ingredients.length === 0) {
+    setStatus("先选至少 1 样食材，我再开始帮你推荐。");
+    return;
+  }
+
+  state.isLoading = true;
+  render("ingredients");
+  render("tools");
+  setStatus("正在帮你找合适做法，请稍等一下...");
+
+  let timeoutId;
+  try {
+    const controller = new AbortController();
+    timeoutId = setTimeout(() => controller.abort(), 25_000);
+    const storeData = await loadStore(controller.signal, { forceRefresh: true });
+    const loadedAt = parseStoreLoadedTime(storeData);
+
+    const matchResult = buildMatches(storeData);
+    state.xhsItems = matchResult.items;
+
+    const coverageHint = buildCoverageHint(storeData);
+    if (matchResult.items.length > 0) {
+      setStatus(`找到了 ${matchResult.strictComboCount} 组搭配，共 ${matchResult.items.length} 条做法。`);
+      state.xhsNotice = loadedAt
+        ? `已经按你选的食材完成匹配。数据来源：protein-vegetable-dish-links.md + 多份 *-direct-tutorial-links.md，读取时间：${loadedAt}。${coverageHint}`
+        : `已经按你选的食材完成匹配。数据来源：protein-vegetable-dish-links.md + 多份 *-direct-tutorial-links.md。${coverageHint}`;
+    } else {
+      setStatus("这次没找到完全匹配的做法，试试减少或更换 1 个食材。");
+      state.xhsNotice = loadedAt
+        ? `暂时没命中完全匹配内容。文档读取时间：${loadedAt}。${coverageHint}`
+        : `暂时没命中完全匹配内容。${coverageHint}`;
+    }
+  } catch (error) {
+    state.xhsItems = [];
+    if (error && error.name === "AbortError") {
+      setStatus("这次有点慢（超过 25 秒），再点一次试试。");
+      state.xhsNotice = "这次加载超时了，暂时没拿到可展示结果。";
+    } else {
+      setStatus(`出了点小问题：${error.message || "未知错误"}`);
+      state.xhsNotice = "文档读取出了点小问题，稍后再试。";
+    }
+  } finally {
+    if (timeoutId) clearTimeout(timeoutId);
+    state.isLoading = false;
+    render("ingredients");
+    render("tools");
+    renderResults();
+    refreshIngredientSuggestions();
+  }
+}
+
+if (ui.ingredientClear) {
+  ui.ingredientClear.addEventListener("click", () => {
+    state.ingredients = [];
+    render("ingredients");
+    refreshIngredientSuggestions();
+  });
+}
+
+if (ui.toolClear) {
+  ui.toolClear.addEventListener("click", () => {
+    state.tools = [];
+    render("tools");
+  });
+}
+
+if (ui.generateBtn) {
+  ui.generateBtn.addEventListener("click", generate);
+}
+
+render("ingredients");
+render("tools");
+renderResults();
+refreshIngredientSuggestions();
+setStatus("先选食材，再点按钮，我来帮你配菜单。");
