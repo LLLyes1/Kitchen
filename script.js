@@ -186,6 +186,21 @@ const state = {
 
 let storeCache = null;
 let suggestionRefreshToken = 0;
+let wallpaperResizeTimer = null;
+
+function ensureIngredientWallpaper() {
+  if (typeof document === "undefined" || !document.body) return null;
+
+  const existing = document.querySelector("#ingredient-wallpaper");
+  if (existing) return existing;
+
+  const wallpaper = document.createElement("div");
+  wallpaper.id = "ingredient-wallpaper";
+  wallpaper.className = "ingredient-wallpaper";
+  wallpaper.setAttribute("aria-hidden", "true");
+  document.body.prepend(wallpaper);
+  return wallpaper;
+}
 
 const ui = {
   ingredientOptions: document.querySelector("#ingredient-options"),
@@ -200,6 +215,7 @@ const ui = {
   generateBtn: document.querySelector("#generate-btn"),
   searchStatus: document.querySelector("#search-status"),
   xhsCollectionResults: document.querySelector("#xhs-collection-results"),
+  ingredientWallpaper: ensureIngredientWallpaper(),
 };
 
 function isSelected(type, label) {
@@ -212,6 +228,79 @@ function setStatus(text) {
 
 function setIngredientSuggestStatus(text) {
   if (ui.ingredientSuggestStatus) ui.ingredientSuggestStatus.textContent = text;
+}
+
+function getIngredientWallpaperSymbols() {
+  return sortIngredientsForMatch(state.ingredients)
+    .map((label) => ICON_BY_LABEL.ingredients[label] || "🍽️")
+    .filter(Boolean);
+}
+
+function updateIngredientWallpaper(force = false) {
+  const wallpaper = ui.ingredientWallpaper;
+  if (!wallpaper || typeof window === "undefined" || !document.body) return;
+
+  const symbols = getIngredientWallpaperSymbols();
+  if (symbols.length === 0) {
+    wallpaper.replaceChildren();
+    wallpaper.dataset.signature = "";
+    wallpaper.style.removeProperty("--ingredient-wallpaper-columns");
+    document.body.classList.remove("has-ingredient-wallpaper");
+    return;
+  }
+
+  const viewportWidth = Math.max(window.innerWidth || 0, document.documentElement.clientWidth || 0);
+  const viewportHeight = Math.max(window.innerHeight || 0, document.documentElement.clientHeight || 0);
+  const compactLayout = viewportWidth < 760;
+  const cellSize = compactLayout ? 58 : 84;
+  const minCols = compactLayout ? 5 : 8;
+  const minRows = compactLayout ? 9 : 7;
+  const cols = Math.max(minCols, Math.ceil(viewportWidth / cellSize));
+  const rows = Math.max(minRows, Math.ceil(viewportHeight / cellSize) + 1);
+  const signature = `${symbols.join("|")}::${cols}x${rows}`;
+
+  if (!force && wallpaper.dataset.signature === signature) {
+    document.body.classList.add("has-ingredient-wallpaper");
+    return;
+  }
+
+  wallpaper.dataset.signature = signature;
+  wallpaper.style.setProperty("--ingredient-wallpaper-columns", String(cols));
+
+  const fragment = document.createDocumentFragment();
+  const total = cols * rows;
+
+  for (let index = 0; index < total; index += 1) {
+    const item = document.createElement("span");
+    item.className = "ingredient-wallpaper__item";
+    item.textContent = symbols[index % symbols.length];
+
+    const drift = ((index % 4) - 1.5) * (compactLayout ? 4 : 6);
+    const rotate = ((index % 6) - 2.5) * 3;
+    const scale = 0.88 + (index % 5) * 0.06;
+    item.style.setProperty("--wallpaper-shift", `${drift}px`);
+    item.style.setProperty("--wallpaper-rotate", `${rotate}deg`);
+    item.style.setProperty("--wallpaper-scale", scale.toFixed(2));
+    item.style.animationDelay = `${(index % 12) * 0.35}s`;
+
+    fragment.appendChild(item);
+  }
+
+  wallpaper.replaceChildren(fragment);
+  document.body.classList.add("has-ingredient-wallpaper");
+}
+
+function scheduleIngredientWallpaperRefresh() {
+  if (typeof window === "undefined") return;
+  if (wallpaperResizeTimer) window.clearTimeout(wallpaperResizeTimer);
+  wallpaperResizeTimer = window.setTimeout(() => {
+    updateIngredientWallpaper(true);
+    wallpaperResizeTimer = null;
+  }, 120);
+}
+
+if (typeof window !== "undefined") {
+  window.addEventListener("resize", scheduleIngredientWallpaperRefresh);
 }
 
 function animateIngredientEmojiDrop(sourceButton, emojiText) {
@@ -567,6 +656,9 @@ function render(type) {
 
   renderOptions(type, optionsEl);
   renderSelected(type, tagsEl);
+  if (type === "ingredients") {
+    updateIngredientWallpaper();
+  }
   countEl.textContent = `${state[type].length} 项`;
   clearEl.disabled = state[type].length === 0 || state.isLoading;
   updateGenerateButtonState();

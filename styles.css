@@ -24,6 +24,9 @@ body {
 }
 
 body {
+  position: relative;
+  overflow-x: hidden;
+  isolation: isolate;
   font-family: "Noto Sans SC", "Space Grotesk", sans-serif;
   color: var(--ink);
   background:
@@ -32,7 +35,57 @@ body {
     linear-gradient(130deg, var(--bg-0), var(--bg-1) 45%, var(--bg-2));
 }
 
+.ingredient-wallpaper {
+  --ingredient-wallpaper-columns: 10;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(var(--ingredient-wallpaper-columns), minmax(0, 1fr));
+  align-content: start;
+  gap: 0.7rem 0.95rem;
+  padding: 1rem 1.2rem 1.4rem;
+  opacity: 0;
+  transition: opacity 0.32s ease;
+}
+
+.ingredient-wallpaper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 20%, #ffffff85 0%, transparent 26%),
+    radial-gradient(circle at 82% 16%, #ffffff70 0%, transparent 24%),
+    linear-gradient(180deg, rgba(244, 247, 239, 0.1), rgba(244, 247, 239, 0.28));
+}
+
+body.has-ingredient-wallpaper .ingredient-wallpaper {
+  opacity: 1;
+}
+
+.ingredient-wallpaper__item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.9rem;
+  font-size: clamp(1.75rem, 2.8vw, 2.45rem);
+  line-height: 1;
+  user-select: none;
+  opacity: 0.18;
+  transform: translateY(var(--wallpaper-shift, 0px)) rotate(var(--wallpaper-rotate, 0deg))
+    scale(var(--wallpaper-scale, 1));
+  filter: saturate(0.92);
+  text-shadow: 0 8px 20px rgba(255, 255, 255, 0.22);
+  animation: wallpaperFloat 14s ease-in-out infinite alternate;
+}
+
 .container {
+  position: relative;
+  z-index: 1;
   width: min(1040px, calc(100% - 2rem));
   margin: 2.5rem auto 3rem;
 }
@@ -279,6 +332,17 @@ button:hover {
       0 0 0 1px rgba(242, 200, 79, 0.34),
       0 0 0 4px rgba(252, 237, 175, 0.38),
       0 0 14px rgba(255, 234, 150, 0.62);
+  }
+}
+
+@keyframes wallpaperFloat {
+  from {
+    transform: translateY(calc(var(--wallpaper-shift, 0px) - 6px)) rotate(var(--wallpaper-rotate, 0deg))
+      scale(var(--wallpaper-scale, 1));
+  }
+  to {
+    transform: translateY(calc(var(--wallpaper-shift, 0px) + 6px)) rotate(var(--wallpaper-rotate, 0deg))
+      scale(var(--wallpaper-scale, 1));
   }
 }
 
@@ -588,6 +652,17 @@ button:hover {
     margin-top: 1.2rem;
   }
 
+  .ingredient-wallpaper {
+    gap: 0.45rem 0.55rem;
+    padding: 0.75rem 0.6rem 1rem;
+  }
+
+  .ingredient-wallpaper__item {
+    min-height: 2.9rem;
+    font-size: clamp(1.45rem, 6vw, 1.95rem);
+    opacity: 0.16;
+  }
+
   .ingredient-group-grid {
     grid-template-columns: 1fr;
   }
@@ -600,5 +675,11 @@ button:hover {
 
   .recipe-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ingredient-wallpaper__item {
+    animation: none;
   }
 }
