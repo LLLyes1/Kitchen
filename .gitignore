@@ -21,3 +21,4 @@ xhs-rendered*.html
 
 # Temporary scratch files
 .tmp-*
+tmp-*
