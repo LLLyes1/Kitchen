@@ -149,6 +149,26 @@ const FLAT_INGREDIENTS = PRESETS.ingredientGroups.flatMap((group) =>
 );
 const INGREDIENT_ORDER = FLAT_INGREDIENTS.map((item) => item.label);
 const KNOWN_INGREDIENTS = new Set(INGREDIENT_ORDER);
+const INGREDIENT_TEXT_ALIASES = {
+  五花肉: ["红烧肉"],
+  猪肉: ["肉片", "肉丝", "瘦肉"],
+  午餐肉: ["火腿", "火腿肠"],
+  番茄: ["西红柿"],
+  蛤蜊: ["花蛤", "花甲"],
+  香菇: ["口蘑"],
+};
+const INGREDIENT_TEXT_MATCHERS = Array.from(
+  new Map(
+    INGREDIENT_ORDER.flatMap((label) => [
+      [label, label],
+      ...(Array.isArray(INGREDIENT_TEXT_ALIASES[label])
+        ? INGREDIENT_TEXT_ALIASES[label].map((alias) => [alias, label])
+        : []),
+    ])
+  ).entries()
+)
+  .sort((a, b) => b[0].length - a[0].length)
+  .map(([token, label]) => ({ token, label }));
 const INGREDIENT_ORDER_INDEX = Object.fromEntries(
   INGREDIENT_ORDER.map((label, index) => [label, index])
 );
@@ -899,6 +919,25 @@ function parsePlusSeparatedIngredients(text) {
     .filter(Boolean);
 }
 
+function resolveKnownIngredientsFromText(text) {
+  let remaining = String(text || "")
+    .replace(/[()（）]/g, " ")
+    .replace(/[：:]/g, " ")
+    .trim();
+  if (!remaining) return [];
+
+  const matches = [];
+  INGREDIENT_TEXT_MATCHERS.forEach(({ token, label }) => {
+    if (!remaining.includes(token)) return;
+    if (!matches.includes(label)) {
+      matches.push(label);
+    }
+    remaining = remaining.split(token).join(" ");
+  });
+
+  return sortIngredientsForMatch(matches);
+}
+
 function splitListItemTypeAndContent(line) {
   const raw = String(line || "").replace(/^-+\s*/, "").trim();
   if (!raw) return null;
@@ -1090,6 +1129,104 @@ function parseVegetableInternalPairingsMarkdown(markdownText) {
         url: link.url,
         linkText: "查看教程",
         _rowSerial: rowSerial,
+      });
+    });
+  });
+
+  const combos = Array.from(combosByKey.values())
+    .map((combo) => ({
+      ...combo,
+      items: dedupeItemsByLink(combo.items),
+    }))
+    .filter((combo) => Array.isArray(combo.items) && combo.items.length > 0)
+    .sort((a, b) => (a._firstSeen || 0) - (b._firstSeen || 0));
+
+  return {
+    combos,
+    items: combos.flatMap((combo) => combo.items),
+  };
+}
+
+function parseLowFrequencySupplementMarkdown(markdownText) {
+  const lines = String(markdownText || "").split(/\r?\n/);
+  const combosByKey = new Map();
+  const dedupeItemKey = new Set();
+  let currentSectionTitle = "";
+  let currentMainIngredient = "";
+  let rowSerial = 0;
+
+  lines.forEach((rawLine) => {
+    const line = String(rawLine || "").trim();
+    const h2Match = line.match(/^##\s+\d+\.\s*(.+)$/);
+    if (h2Match) {
+      currentSectionTitle = h2Match[1].trim();
+      currentMainIngredient = resolveKnownIngredientsFromText(currentSectionTitle)[0] || "";
+      return;
+    }
+
+    if (!line.startsWith("|")) return;
+
+    const cells = splitMarkdownRow(line);
+    if (cells.length < 4) return;
+    if (cells[0] === "搭配食材" || /^-+$/.test(cells[0])) return;
+    if (!currentMainIngredient) return;
+
+    const pairingIngredients = resolveKnownIngredientsFromText(cells[0]);
+    if (pairingIngredients.length === 0) return;
+
+    const links = [
+      ...parseMarkdownLinks(cells[1]).map((link) => ({
+        ...link,
+        type: "原始直达",
+        linkText: "查看原始链接",
+      })),
+      ...parseMarkdownLinks(cells[2]).map((link) => ({
+        ...link,
+        type: "补充直达",
+        linkText: "查看补充链接",
+      })),
+    ];
+    if (links.length === 0) return;
+
+    pairingIngredients.forEach((pairingIngredient) => {
+      const requiredIngredients = sortIngredientsForMatch([currentMainIngredient, pairingIngredient]);
+      if (requiredIngredients.length < 2) return;
+
+      const comboKey = buildComboKey(requiredIngredients);
+      if (!comboKey) return;
+
+      let combo = combosByKey.get(comboKey);
+      if (!combo) {
+        combo = {
+          sectionTitle: `低频补强：${currentMainIngredient}`,
+          comboName: requiredIngredients.join(" + "),
+          requiredIngredients,
+          items: [],
+          _firstSeen: rowSerial,
+        };
+        combosByKey.set(comboKey, combo);
+      }
+
+      links.forEach((link) => {
+        if (!link || !link.url) return;
+        const itemKey = `${comboKey}||${link.type}||${normalizeUrlForDedupe(link.url)}`;
+        if (dedupeItemKey.has(itemKey)) return;
+        dedupeItemKey.add(itemKey);
+
+        rowSerial += 1;
+        combo.items.push({
+          order: combo.items.length + 1,
+          type: link.type,
+          title: link.text || `${combo.comboName} 做法参考`,
+          ingredients: [...requiredIngredients],
+          requiredIngredients: [...requiredIngredients],
+          comboName: combo.comboName,
+          comboTitle: combo.comboName,
+          sectionTitle: combo.sectionTitle,
+          url: link.url,
+          linkText: link.linkText,
+          _rowSerial: rowSerial,
+        });
       });
     });
   });
@@ -1628,8 +1765,6 @@ const DIRECT_TUTORIAL_SOURCES = [
   },
 ];
 
-const DIRECT_VIDEO_ONLY_PROTEINS = new Set(DIRECT_TUTORIAL_SOURCES.map((source) => source.proteinLabel));
-
 function mergeParsedStores(parsedStores) {
   const comboMap = new Map();
   let serial = 0;
@@ -1680,13 +1815,7 @@ function mergeParsedStores(parsedStores) {
 
   const combos = Array.from(comboMap.values())
     .map((combo) => {
-      const dedupedItems = dedupeItemsByLink(combo.items);
-      const enforceBilibiliOnly =
-        Array.isArray(combo.requiredIngredients) &&
-        combo.requiredIngredients.some((ingredient) => DIRECT_VIDEO_ONLY_PROTEINS.has(ingredient));
-      const finalItems = enforceBilibiliOnly
-        ? dedupedItems.filter((item) => isBilibiliUrl(item.url))
-        : dedupedItems;
+      const finalItems = dedupeItemsByLink(combo.items);
       return {
         ...combo,
         items: finalItems,
@@ -1771,9 +1900,10 @@ async function loadStore(signal, options = {}) {
   if (storeCache && !forceRefresh) {
     return storeCache;
   }
-  const [baseResponse, vegetableInternalResponse, ...directResponses] = await Promise.all([
+  const [baseResponse, vegetableInternalResponse, lowFrequencyResponse, ...directResponses] = await Promise.all([
     fetch("/protein-vegetable-dish-links.md", { signal, cache: "no-store" }),
     fetch("/vegetable-internal-pairings-direct-links.md", { signal, cache: "no-store" }),
+    fetch("/low-frequency-ingredient-pairings-supplement-links.md", { signal, cache: "no-store" }),
     ...DIRECT_TUTORIAL_SOURCES.map((source) => fetch(source.path, { signal, cache: "no-store" })),
   ]);
   if (!baseResponse.ok) {
@@ -1782,23 +1912,31 @@ async function loadStore(signal, options = {}) {
   if (!vegetableInternalResponse.ok) {
     throw new Error(`文档加载失败 (/vegetable-internal-pairings-direct-links.md, ${vegetableInternalResponse.status})`);
   }
+  if (!lowFrequencyResponse.ok) {
+    throw new Error(
+      `文档加载失败 (/low-frequency-ingredient-pairings-supplement-links.md, ${lowFrequencyResponse.status})`
+    );
+  }
   directResponses.forEach((response, index) => {
     if (response.ok) return;
     const source = DIRECT_TUTORIAL_SOURCES[index];
     throw new Error(`文档加载失败 (${source.path}, ${response.status})`);
   });
 
-  const [baseMarkdownText, vegetableInternalMarkdownText, ...directMarkdownTexts] = await Promise.all([
+  const [baseMarkdownText, vegetableInternalMarkdownText, lowFrequencyMarkdownText, ...directMarkdownTexts] =
+    await Promise.all([
     baseResponse.text(),
     vegetableInternalResponse.text(),
+    lowFrequencyResponse.text(),
     ...directResponses.map((response) => response.text()),
   ]);
   const baseData = parseDishLinksMarkdown(baseMarkdownText);
   const vegetableInternalData = parseVegetableInternalPairingsMarkdown(vegetableInternalMarkdownText);
+  const lowFrequencyData = parseLowFrequencySupplementMarkdown(lowFrequencyMarkdownText);
   const directData = directMarkdownTexts.map((markdownText, index) =>
     DIRECT_TUTORIAL_SOURCES[index].parser(markdownText)
   );
-  const mergedData = mergeParsedStores([baseData, vegetableInternalData, ...directData]);
+  const mergedData = mergeParsedStores([baseData, vegetableInternalData, lowFrequencyData, ...directData]);
   if (!Array.isArray(mergedData.items) || mergedData.items.length === 0) {
     throw new Error("文档格式错误：未解析到可用条目");
   }
@@ -1893,8 +2031,8 @@ async function generate() {
     if (matchResult.items.length > 0) {
       setStatus(`找到了 ${matchResult.strictComboCount} 组搭配，共 ${matchResult.items.length} 条做法。`);
       state.xhsNotice = loadedAt
-        ? `已经按你选的食材完成匹配。数据来源：protein-vegetable-dish-links.md + vegetable-internal-pairings-direct-links.md + 多份 *-direct-tutorial-links.md，读取时间：${loadedAt}。${coverageHint}`
-        : `已经按你选的食材完成匹配。数据来源：protein-vegetable-dish-links.md + vegetable-internal-pairings-direct-links.md + 多份 *-direct-tutorial-links.md。${coverageHint}`;
+        ? `已经按你选的食材完成匹配。数据来源：protein-vegetable-dish-links.md + vegetable-internal-pairings-direct-links.md + low-frequency-ingredient-pairings-supplement-links.md + 多份 *-direct-tutorial-links.md，读取时间：${loadedAt}。${coverageHint}`
+        : `已经按你选的食材完成匹配。数据来源：protein-vegetable-dish-links.md + vegetable-internal-pairings-direct-links.md + low-frequency-ingredient-pairings-supplement-links.md + 多份 *-direct-tutorial-links.md。${coverageHint}`;
     } else {
       setStatus("这次没找到完全匹配的做法，试试减少或更换 1 个食材。");
       state.xhsNotice = loadedAt
