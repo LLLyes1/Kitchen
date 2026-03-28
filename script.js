@@ -2264,11 +2264,24 @@ function buildCoverageHint(storeData) {
   return `文档暂未覆盖：${missing.join("、")}`;
 }
 
+function resolveAppResourceUrl(resourcePath) {
+  const normalized = String(resourcePath || "").replace(/^\/+/, "");
+  if (typeof window === "undefined" || !window.location) {
+    return `./${normalized}`;
+  }
+  return new URL(normalized, window.location.href).toString();
+}
+
 async function loadStore(signal, options = {}) {
   const { forceRefresh = false } = options;
   if (storeCache && !forceRefresh) {
     return storeCache;
   }
+
+  if (typeof window !== "undefined" && window.location && window.location.protocol === "file:") {
+    throw new Error("请通过本地服务器打开，不要直接双击 index.html。可在当前目录运行：node local-server.js");
+  }
+
   const [
     baseResponse,
     vegetableInternalResponse,
@@ -2277,15 +2290,23 @@ async function loadStore(signal, options = {}) {
     doupiFuzhuPingguSeafoodBilibiliResponse,
     ...directResponses
   ] = await Promise.all([
-    fetch("/protein-vegetable-dish-links.md", { signal, cache: "no-store" }),
-    fetch("/vegetable-internal-pairings-direct-links.md", { signal, cache: "no-store" }),
-    fetch("/low-frequency-ingredient-pairings-supplement-links.md", { signal, cache: "no-store" }),
-    fetch("/baby-cabbage-bok-choy-pairings-supplement-links.md", { signal, cache: "no-store" }),
-    fetch("/doupi-fuzhu-pinggu-seafood-pairings-supplement-bilibili-links.md", {
+    fetch(resolveAppResourceUrl("/protein-vegetable-dish-links.md"), { signal, cache: "no-store" }),
+    fetch(resolveAppResourceUrl("/vegetable-internal-pairings-direct-links.md"), { signal, cache: "no-store" }),
+    fetch(resolveAppResourceUrl("/low-frequency-ingredient-pairings-supplement-links.md"), {
       signal,
       cache: "no-store",
     }),
-    ...DIRECT_TUTORIAL_SOURCES.map((source) => fetch(source.path, { signal, cache: "no-store" })),
+    fetch(resolveAppResourceUrl("/baby-cabbage-bok-choy-pairings-supplement-links.md"), {
+      signal,
+      cache: "no-store",
+    }),
+    fetch(resolveAppResourceUrl("/doupi-fuzhu-pinggu-seafood-pairings-supplement-bilibili-links.md"), {
+      signal,
+      cache: "no-store",
+    }),
+    ...DIRECT_TUTORIAL_SOURCES.map((source) =>
+      fetch(resolveAppResourceUrl(source.path), { signal, cache: "no-store" })
+    ),
   ]);
   if (!baseResponse.ok) {
     throw new Error(`文档加载失败 (/protein-vegetable-dish-links.md, ${baseResponse.status})`);

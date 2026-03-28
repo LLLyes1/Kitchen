@@ -134,6 +134,32 @@ h1 {
   max-width: 48ch;
 }
 
+.hero-link-row {
+  margin: 0.9rem 0 0;
+}
+
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.48rem 0.88rem;
+  border-radius: 999px;
+  border: 1px solid #9cc9bf;
+  background: rgba(255, 255, 255, 0.68);
+  color: #1d5a53;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(30, 45, 47, 0.08);
+  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.hero-link:hover {
+  transform: translateY(-1px);
+  border-color: #7fb5a8;
+  background: rgba(239, 249, 246, 0.92);
+}
+
 .panel-grid {
   display: grid;
   grid-template-columns: 1fr;
