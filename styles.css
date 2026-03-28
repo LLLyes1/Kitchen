@@ -602,6 +602,8 @@ button:hover {
 
 .result-panel {
   margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
   backdrop-filter: blur(4px);
   background: var(--panel);
   border: 1px solid #ffffffaa;
@@ -673,6 +675,10 @@ button:hover {
 
 .xhs-section {
   margin-top: 1rem;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
   padding-top: 0.25rem;
   border-top: 1px dashed #b8d6ce;
 }
@@ -719,11 +725,42 @@ button:hover {
   border-color: var(--accent-strong);
 }
 
+.recipe-scroll-area {
+  flex: 1 1 auto;
+  margin-top: 0.8rem;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-right: 0.3rem;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #6e9f96 #eef7f3;
+}
+
+.recipe-scroll-area::-webkit-scrollbar {
+  width: 10px;
+}
+
+.recipe-scroll-area::-webkit-scrollbar-track {
+  background: #eef7f3;
+  border-radius: 999px;
+}
+
+.recipe-scroll-area::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #7fb0a6, #5e9389);
+  border-radius: 999px;
+  border: 2px solid #eef7f3;
+}
+
+.recipe-scroll-area::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #6ea69b, #4f847a);
+}
+
 .recipe-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.8rem;
-  margin-top: 0.8rem;
+  align-content: start;
 }
 
 .recipe-grid > .empty {
@@ -735,10 +772,12 @@ button:hover {
 }
 
 .recipe-card {
+  display: flex;
   border: 1px solid #b8d6ce;
   border-radius: 14px;
   background: #ffffffd9;
   overflow: hidden;
+  min-height: 128px;
 }
 
 .recipe-image {
@@ -750,12 +789,16 @@ button:hover {
 }
 
 .recipe-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
   padding: 0.65rem 0.75rem 0.75rem;
 }
 
 .recipe-title {
   margin: 0;
   font-size: 1rem;
+  line-height: 1.38;
 }
 
 .recipe-meta {
@@ -886,6 +929,7 @@ button:hover {
   font-size: 0.86rem;
   text-decoration: none;
   border-bottom: 1px dashed #0f766e88;
+  align-self: flex-start;
 }
 
 .source-link:hover {
@@ -922,11 +966,11 @@ button:hover {
     top: 1rem;
     height: var(--desktop-panel-height, auto);
     max-height: var(--desktop-panel-height, calc(100vh - 2rem));
-    overflow: auto;
+    overflow: hidden;
   }
 
   .recipe-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(250px, 1fr));
   }
 }
 
