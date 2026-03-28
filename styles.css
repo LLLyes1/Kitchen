@@ -689,6 +689,12 @@ button:hover {
   color: #2f5a53;
 }
 
+.xhs-note {
+  margin: 0.28rem 0 0;
+  color: #62807b;
+  font-size: 0.78rem;
+}
+
 .result-filter-bar {
   display: flex;
   flex-wrap: wrap;
