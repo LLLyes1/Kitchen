@@ -11,6 +11,7 @@ node_modules/
 .chrome-headless/
 .chrome-headless-*/
 .edge-headless/
+.edge-headless-verify/
 
 # Logs and transient command output
 *.log

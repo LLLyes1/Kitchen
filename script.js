@@ -214,7 +214,10 @@ const state = {
   isLoading: false,
   xhsItems: [],
   xhsNotice: "",
+  resultFilterIngredient: "__ALL__",
 };
+
+const ALL_RESULT_FILTER = "__ALL__";
 
 let storeCache = null;
 let suggestionRefreshToken = 0;
@@ -235,6 +238,9 @@ function ensureIngredientWallpaper() {
 }
 
 const ui = {
+  container: document.querySelector(".container"),
+  panelGrid: document.querySelector(".panel-grid"),
+  resultPanel: document.querySelector(".result-panel"),
   ingredientOptions: document.querySelector("#ingredient-options"),
   ingredientTags: document.querySelector("#ingredient-tags"),
   ingredientCount: document.querySelector("#ingredient-count"),
@@ -246,9 +252,36 @@ const ui = {
   toolClear: document.querySelector("#tool-clear"),
   generateBtn: document.querySelector("#generate-btn"),
   searchStatus: document.querySelector("#search-status"),
+  resultFilterBar: document.querySelector("#result-filter-bar"),
   xhsCollectionResults: document.querySelector("#xhs-collection-results"),
   ingredientWallpaper: ensureIngredientWallpaper(),
 };
+
+let desktopPanelSyncTimer = null;
+
+function syncDesktopPanelHeight(force = false) {
+  if (typeof window === "undefined" || !ui.panelGrid || !ui.resultPanel) return;
+  const isDesktopWide = window.matchMedia ? window.matchMedia("(min-width: 1520px)").matches : window.innerWidth >= 1520;
+  if (!isDesktopWide) {
+    ui.resultPanel.style.removeProperty("--desktop-panel-height");
+    return;
+  }
+
+  const panelRect = ui.panelGrid.getBoundingClientRect();
+  const nextHeight = `${Math.max(420, Math.round(panelRect.height))}px`;
+  const current = ui.resultPanel.style.getPropertyValue("--desktop-panel-height");
+  if (!force && current === nextHeight) return;
+  ui.resultPanel.style.setProperty("--desktop-panel-height", nextHeight);
+}
+
+function scheduleDesktopPanelHeightSync() {
+  if (typeof window === "undefined") return;
+  if (desktopPanelSyncTimer) window.clearTimeout(desktopPanelSyncTimer);
+  desktopPanelSyncTimer = window.setTimeout(() => {
+    syncDesktopPanelHeight();
+    desktopPanelSyncTimer = null;
+  }, 50);
+}
 
 function isSelected(type, label) {
   return state[type].includes(label);
@@ -349,10 +382,16 @@ function updateIngredientWallpaper(force = false) {
     const drift = ((index % 4) - 1.5) * (compactLayout ? 4 : 6);
     const rotate = ((index % 6) - 2.5) * 3;
     const scale = 0.88 + (index % 5) * 0.06;
+    const floatX = ((index % 5) - 2) * (compactLayout ? 3 : 5);
+    const floatY = (compactLayout ? 6 : 8) + (index % 4) * (compactLayout ? 1.4 : 1.9);
+    const duration = 11.5 + (index % 7) * 1.1;
     item.style.setProperty("--wallpaper-shift", `${drift}px`);
     item.style.setProperty("--wallpaper-rotate", `${rotate}deg`);
     item.style.setProperty("--wallpaper-scale", scale.toFixed(2));
-    item.style.animationDelay = `${(index % 12) * 0.35}s`;
+    item.style.setProperty("--wallpaper-float-x", `${floatX}px`);
+    item.style.setProperty("--wallpaper-float-y", `${floatY}px`);
+    item.style.setProperty("--wallpaper-duration", `${duration.toFixed(2)}s`);
+    item.style.animationDelay = `-${(index % 12) * 0.7}s`;
 
     fragment.appendChild(item);
   }
@@ -372,6 +411,7 @@ function scheduleIngredientWallpaperRefresh() {
 
 if (typeof window !== "undefined") {
   window.addEventListener("resize", scheduleIngredientWallpaperRefresh);
+  window.addEventListener("resize", scheduleDesktopPanelHeightSync);
 }
 
 function animateIngredientEmojiDrop(sourceButton, fallbackEmoji = "🍽️") {
@@ -478,6 +518,31 @@ function createChip(text) {
   const chip = document.createElement("span");
   chip.className = "chip";
   chip.textContent = text;
+  return chip;
+}
+
+function createIngredientIconChip(labelText) {
+  const chip = document.createElement("span");
+  chip.className = "result-ingredient-pill";
+  const safeLabel = String(labelText || "").trim() || "未标注";
+  const visual =
+    (VISUAL_BY_LABEL.ingredients && VISUAL_BY_LABEL.ingredients[safeLabel]) ||
+    {
+      emoji: (EMOJI_BY_LABEL.ingredients && EMOJI_BY_LABEL.ingredients[safeLabel]) || "🍽️",
+      icon: "",
+    };
+  const label = document.createElement("span");
+  label.className = "option-label";
+  label.appendChild(createItemVisual(visual, "option-symbol", "🍽️", { loading: "lazy" }));
+
+  const text = document.createElement("span");
+  text.className = "option-label-text";
+  text.textContent = safeLabel;
+  label.appendChild(text);
+  chip.appendChild(label);
+
+  chip.setAttribute("aria-label", `食材：${safeLabel}`);
+  chip.title = safeLabel;
   return chip;
 }
 
@@ -759,6 +824,7 @@ function render(type) {
   countEl.textContent = `${state[type].length} 项`;
   clearEl.disabled = state[type].length === 0 || state.isLoading;
   updateGenerateButtonState();
+  scheduleDesktopPanelHeightSync();
 }
 
 function parseStoreLoadedTime(storeData) {
@@ -843,6 +909,18 @@ function normalizeUrlForDedupe(rawUrl) {
   }
 }
 
+function isBilibiliUrl(rawUrl) {
+  const text = String(rawUrl || "").trim();
+  if (!text) return false;
+  try {
+    const parsed = new URL(text);
+    const hostname = String(parsed.hostname || "").toLowerCase();
+    return hostname.endsWith("bilibili.com") || hostname === "b23.tv" || hostname.endsWith(".b23.tv");
+  } catch {
+    return /(?:bilibili\.com|b23\.tv)/i.test(text);
+  }
+}
+
 function extractBilibiliVideoDedupeKey(rawUrl) {
   const text = String(rawUrl || "").trim();
   if (!text) return "";
@@ -889,9 +967,124 @@ function extractBilibiliVideoDedupeKey(rawUrl) {
   }
 }
 
+function normalizeRecipeTitleForDedupe(rawTitle) {
+  const raw = String(rawTitle || "").trim().toLowerCase();
+  if (!raw) return "";
+  return raw
+    .replace(/[（(][^()（）]{0,20}(教程|做法|附教程|视频|b站|小红书)[^()（）]{0,20}[）)]/gi, "")
+    .replace(/(教程|做法|附教程|视频|完整版|家常版|家常)/g, "")
+    .replace(/[\s\-_/|:：,，.。!！?？~～'"“”‘’`·【】\[\]()（）]/g, "")
+    .replace(/[^a-z0-9\u4e00-\u9fa5]/gi, "");
+}
+
+function scoreItemForDedupe(item) {
+  const url = String((item && item.url) || "").trim();
+  const type = String((item && item.type) || "");
+  const linkText = String((item && item.linkText) || "");
+  let score = 0;
+
+  const bilibiliVideoKey = extractBilibiliVideoDedupeKey(url);
+  if (bilibiliVideoKey) {
+    score += 120;
+  } else if (isBilibiliUrl(url)) {
+    score += 100;
+  }
+  if (/b站|bilibili/i.test(type)) score += 20;
+  if (/视频|教程/i.test(linkText)) score += 8;
+  if (String((item && item.title) || "").trim()) score += 2;
+
+  return score;
+}
+
+function shouldPreferItem(nextItem, currentItem) {
+  const nextScore = scoreItemForDedupe(nextItem);
+  const currentScore = scoreItemForDedupe(currentItem);
+  if (nextScore !== currentScore) return nextScore > currentScore;
+
+  const nextOrder = Number.isFinite(Number(nextItem && nextItem.order)) ? Number(nextItem.order) : Number.MAX_SAFE_INTEGER;
+  const currentOrder = Number.isFinite(Number(currentItem && currentItem.order))
+    ? Number(currentItem.order)
+    : Number.MAX_SAFE_INTEGER;
+  if (nextOrder !== currentOrder) return nextOrder < currentOrder;
+
+  const nextTitleLen = String((nextItem && nextItem.title) || "").trim().length;
+  const currentTitleLen = String((currentItem && currentItem.title) || "").trim().length;
+  if (nextTitleLen !== currentTitleLen) return nextTitleLen > currentTitleLen;
+
+  return false;
+}
+
+function buildRecipeDedupeKey(item) {
+  const titleKey = normalizeRecipeTitleForDedupe(item && (item.title || item.comboTitle || ""));
+  const ingredientList =
+    Array.isArray(item && item.ingredients) && item.ingredients.length > 0
+      ? item.ingredients
+      : Array.isArray(item && item.requiredIngredients) && item.requiredIngredients.length > 0
+        ? item.requiredIngredients
+        : Array.isArray(item && item._hitIngredients)
+          ? item._hitIngredients
+          : [];
+  const ingredientKey = buildComboKey(
+    ingredientList
+      .map((name) => String(name || "").trim())
+      .filter((name) => name.length > 0)
+  );
+
+  if (titleKey && ingredientKey) return `${titleKey}||${ingredientKey}`;
+  if (titleKey) return `title:${titleKey}`;
+  return "";
+}
+
+function dedupeItemsByRecipe(items) {
+  const grouped = new Map();
+  const passthrough = [];
+
+  (Array.isArray(items) ? items : []).forEach((item, index) => {
+    const key = buildRecipeDedupeKey(item);
+    if (!key) {
+      passthrough.push({ item, index });
+      return;
+    }
+    const existing = grouped.get(key);
+    if (!existing) {
+      grouped.set(key, { item, index });
+      return;
+    }
+    if (shouldPreferItem(item, existing.item)) {
+      existing.item = item;
+    }
+  });
+
+  return [...Array.from(grouped.values()), ...passthrough]
+    .sort((a, b) => a.index - b.index)
+    .map((entry) => entry.item);
+}
+
+function isTutorialLikeItem(item) {
+  const url = String((item && item.url) || "").trim();
+  if (!url) return false;
+  if (isBilibiliUrl(url)) return true;
+
+  const mergedText = [
+    item && item.title,
+    item && item.comboTitle,
+    item && item.sectionTitle,
+    item && item.linkText,
+    item && item.type,
+  ]
+    .map((value) => String(value || "").trim())
+    .filter(Boolean)
+    .join(" ");
+
+  const tutorialPattern =
+    /(教程|做法|步骤|食谱|教学|怎么做|下厨|recipe|how\s*to|cook|视频|b站|bilibili)/i;
+  if (tutorialPattern.test(mergedText)) return true;
+
+  return false;
+}
+
 function dedupeItemsByLink(items) {
-  const seen = new Set();
-  const result = [];
+  const seen = new Map();
   (Array.isArray(items) ? items : []).forEach((item) => {
     const bilibiliVideoKey = extractBilibiliVideoDedupeKey(item && item.url);
     const dedupeKey =
@@ -900,11 +1093,17 @@ function dedupeItemsByLink(items) {
       `${String(item && item.title || "").trim()}||${String(item && item.type || "").trim()}||${String(
         (item && item.ingredients || []).join("|")
       ).trim()}`;
-    if (!dedupeKey || seen.has(dedupeKey)) return;
-    seen.add(dedupeKey);
-    result.push(item);
+    if (!dedupeKey) return;
+    const existing = seen.get(dedupeKey);
+    if (!existing) {
+      seen.set(dedupeKey, item);
+      return;
+    }
+    if (shouldPreferItem(item, existing)) {
+      seen.set(dedupeKey, item);
+    }
   });
-  return result;
+  return Array.from(seen.values());
 }
 
 function setSuggestedIngredients(nextList) {
@@ -1914,27 +2113,36 @@ function buildMatches(storeData) {
   const selectedSet = new Set(selectedIngredients);
   const combos = Array.isArray(storeData.combos) ? storeData.combos : [];
 
-  const strictMatches = combos
+  const matchedCombos = combos
     .map((combo) => {
       const required = Array.isArray(combo.requiredIngredients) ? combo.requiredIngredients : [];
       if (required.length === 0) return null;
-      const hasAllSelected = selectedIngredients.every((ingredient) => required.includes(ingredient));
-      if (!hasAllSelected) return null;
-      const extraRequiredIngredients = required.filter((ingredient) => !selectedSet.has(ingredient));
+      // Show any combo that contains at least one selected ingredient, so even a
+      // single chosen ingredient can surface all related pairings and dishes.
+      const hitIngredients = required.filter((ingredient) => selectedSet.has(ingredient));
+      if (hitIngredients.length === 0) return null;
+      const missingRequiredIngredients = required.filter((ingredient) => !selectedSet.has(ingredient));
       return {
         ...combo,
-        _extraRequiredIngredients: extraRequiredIngredients,
+        _matchedSelectedIngredients: hitIngredients,
+        _missingRequiredIngredients: missingRequiredIngredients,
       };
     })
     .filter(Boolean)
     .sort((a, b) => {
-      if (a._extraRequiredIngredients.length !== b._extraRequiredIngredients.length) {
-        return a._extraRequiredIngredients.length - b._extraRequiredIngredients.length;
+      if (a._matchedSelectedIngredients.length !== b._matchedSelectedIngredients.length) {
+        return b._matchedSelectedIngredients.length - a._matchedSelectedIngredients.length;
+      }
+      if (a._missingRequiredIngredients.length !== b._missingRequiredIngredients.length) {
+        return a._missingRequiredIngredients.length - b._missingRequiredIngredients.length;
+      }
+      if (a.requiredIngredients.length !== b.requiredIngredients.length) {
+        return a.requiredIngredients.length - b.requiredIngredients.length;
       }
       return String(a.comboName || "").localeCompare(String(b.comboName || ""), "zh-CN");
     });
 
-  const items = strictMatches
+  const items = matchedCombos
     .flatMap((combo) =>
       (Array.isArray(combo.items) ? combo.items : [])
         .slice()
@@ -1950,17 +2158,19 @@ function buildMatches(storeData) {
           return {
             ...item,
             _hitIngredients: hitIngredients,
-            _comboExtraRequiredIngredients: combo._extraRequiredIngredients,
+            _comboMatchedSelectedIngredients: combo._matchedSelectedIngredients,
+            _comboMissingRequiredIngredients: combo._missingRequiredIngredients,
           };
         })
-    )
-    .slice(0, 40);
+    );
 
-  const uniqueItems = dedupeItemsByLink(items);
+  const tutorialItems = items.filter((item) => isTutorialLikeItem(item));
+  const recipeUniqueItems = dedupeItemsByRecipe(tutorialItems);
+  const uniqueItems = dedupeItemsByLink(recipeUniqueItems).slice(0, 40);
 
   return {
     items: uniqueItems,
-    strictComboCount: strictMatches.length,
+    matchedComboCount: matchedCombos.length,
   };
 }
 
@@ -2082,17 +2292,14 @@ function createResultCard(item) {
 
   const meta = document.createElement("div");
   meta.className = "recipe-meta";
-  const ingredients = Array.isArray(item.ingredients)
-    ? item.ingredients
-    : Array.isArray(item.requiredIngredients)
-      ? item.requiredIngredients
-      : item._hitIngredients || [];
-  meta.appendChild(createChip(`对应食材：${ingredients.join("、")}`));
-  if (item.type) {
-    meta.appendChild(createChip(`类型：${item.type}`));
-  }
-  if (item.sectionTitle) {
-    meta.appendChild(createChip(`分组：${item.sectionTitle}`));
+  const ingredientList = getResultItemIngredients(item).slice(0, 8);
+
+  if (ingredientList.length > 0) {
+    ingredientList.forEach((ingredient) => {
+      meta.appendChild(createIngredientIconChip(ingredient));
+    });
+  } else {
+    meta.appendChild(createChip("对应食材未标注"));
   }
   body.appendChild(meta);
 
@@ -2101,19 +2308,93 @@ function createResultCard(item) {
   link.href = item.url;
   link.target = "_blank";
   link.rel = "noreferrer noopener";
-  link.textContent = item.linkText || "查看链接";
+  link.textContent = "去看详细做法";
   body.appendChild(link);
 
   card.appendChild(body);
   return card;
 }
 
+function getResultItemIngredients(item) {
+  const ingredients = Array.isArray(item && item.ingredients)
+    ? item.ingredients
+    : Array.isArray(item && item.requiredIngredients)
+      ? item.requiredIngredients
+      : item && item._hitIngredients
+        ? item._hitIngredients
+        : [];
+
+  return Array.from(
+    new Set(
+      ingredients
+        .map((name) => String(name || "").trim())
+        .filter((name) => name.length > 0)
+    )
+  );
+}
+
+function getResultFilterIngredients(items) {
+  const ingredientsInResults = new Set();
+  (Array.isArray(items) ? items : []).forEach((item) => {
+    getResultItemIngredients(item).forEach((ingredient) => {
+      ingredientsInResults.add(ingredient);
+    });
+  });
+
+  return sortIngredientsForMatch(
+    state.ingredients.filter((ingredient) => ingredientsInResults.has(ingredient))
+  );
+}
+
+function renderResultFilterBar(items) {
+  if (!ui.resultFilterBar) return;
+
+  const filterIngredients = getResultFilterIngredients(items);
+  const hasFilters = Array.isArray(items) && items.length > 0 && filterIngredients.length > 0;
+  ui.resultFilterBar.innerHTML = "";
+  ui.resultFilterBar.hidden = !hasFilters;
+
+  if (!hasFilters) {
+    state.resultFilterIngredient = ALL_RESULT_FILTER;
+    return;
+  }
+
+  if (
+    state.resultFilterIngredient !== ALL_RESULT_FILTER &&
+    !filterIngredients.includes(state.resultFilterIngredient)
+  ) {
+    state.resultFilterIngredient = ALL_RESULT_FILTER;
+  }
+
+  [
+    { key: ALL_RESULT_FILTER, label: "全部" },
+    ...filterIngredients.map((ingredient) => ({ key: ingredient, label: ingredient })),
+  ].forEach((filter) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "result-filter-btn";
+    if (state.resultFilterIngredient === filter.key) {
+      button.classList.add("is-active");
+    }
+    button.textContent = filter.label;
+    button.setAttribute("aria-pressed", state.resultFilterIngredient === filter.key ? "true" : "false");
+    button.addEventListener("click", () => {
+      if (state.resultFilterIngredient === filter.key) return;
+      state.resultFilterIngredient = filter.key;
+      renderResults();
+    });
+    ui.resultFilterBar.appendChild(button);
+  });
+}
+
 function renderResults() {
   if (!ui.xhsCollectionResults) return;
 
+  const items = Array.isArray(state.xhsItems) ? state.xhsItems : [];
+  renderResultFilterBar(items);
   ui.xhsCollectionResults.innerHTML = "";
 
-  if (!Array.isArray(state.xhsItems) || state.xhsItems.length === 0) {
+  if (items.length === 0) {
     const empty = document.createElement("p");
     empty.className = "empty";
     empty.textContent = "这组食材我暂时没找到合适做法，换个组合再试试。";
@@ -2121,9 +2402,24 @@ function renderResults() {
     return;
   }
 
-  state.xhsItems.forEach((item) => {
+  const filteredItems =
+    state.resultFilterIngredient === ALL_RESULT_FILTER
+      ? items
+      : items.filter((item) => getResultItemIngredients(item).includes(state.resultFilterIngredient));
+
+  if (filteredItems.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = "这个食材筛选下暂时没有做法，试试切换到其他食材。";
+    ui.xhsCollectionResults.appendChild(empty);
+    scheduleDesktopPanelHeightSync();
+    return;
+  }
+
+  filteredItems.forEach((item) => {
     ui.xhsCollectionResults.appendChild(createResultCard(item));
   });
+  scheduleDesktopPanelHeightSync();
 }
 
 async function generate() {
@@ -2146,21 +2442,23 @@ async function generate() {
 
     const matchResult = buildMatches(storeData);
     state.xhsItems = matchResult.items;
+    state.resultFilterIngredient = ALL_RESULT_FILTER;
 
     const coverageHint = buildCoverageHint(storeData);
     if (matchResult.items.length > 0) {
-      setStatus(`找到了 ${matchResult.strictComboCount} 组搭配，共 ${matchResult.items.length} 条做法。`);
+      setStatus(`找到了 ${matchResult.matchedComboCount} 组相关搭配，共 ${matchResult.items.length} 条做法。`);
       state.xhsNotice = loadedAt
-        ? `已经按你选的食材完成匹配。数据来源：protein-vegetable-dish-links.md + vegetable-internal-pairings-direct-links.md + low-frequency-ingredient-pairings-supplement-links.md + baby-cabbage-bok-choy-pairings-supplement-links.md + doupi-fuzhu-pinggu-seafood-pairings-supplement-bilibili-links.md + 多份 *-direct-tutorial-links.md，读取时间：${loadedAt}。${coverageHint}`
-        : `已经按你选的食材完成匹配。数据来源：protein-vegetable-dish-links.md + vegetable-internal-pairings-direct-links.md + low-frequency-ingredient-pairings-supplement-links.md + baby-cabbage-bok-choy-pairings-supplement-links.md + doupi-fuzhu-pinggu-seafood-pairings-supplement-bilibili-links.md + 多份 *-direct-tutorial-links.md。${coverageHint}`;
+        ? `已经按你选的食材整理出相关做法。只要搭配里包含你选中的任一食材，就会展示出来。数据来源：protein-vegetable-dish-links.md + vegetable-internal-pairings-direct-links.md + low-frequency-ingredient-pairings-supplement-links.md + baby-cabbage-bok-choy-pairings-supplement-links.md + doupi-fuzhu-pinggu-seafood-pairings-supplement-bilibili-links.md + 多份 *-direct-tutorial-links.md，读取时间：${loadedAt}。${coverageHint}`
+        : `已经按你选的食材整理出相关做法。只要搭配里包含你选中的任一食材，就会展示出来。数据来源：protein-vegetable-dish-links.md + vegetable-internal-pairings-direct-links.md + low-frequency-ingredient-pairings-supplement-links.md + baby-cabbage-bok-choy-pairings-supplement-links.md + doupi-fuzhu-pinggu-seafood-pairings-supplement-bilibili-links.md + 多份 *-direct-tutorial-links.md。${coverageHint}`;
     } else {
-      setStatus("这次没找到完全匹配的做法，试试减少或更换 1 个食材。");
+      setStatus("这次没找到包含已选食材的做法，试试换 1 样食材再看看。");
       state.xhsNotice = loadedAt
-        ? `暂时没命中完全匹配内容。文档读取时间：${loadedAt}。${coverageHint}`
-        : `暂时没命中完全匹配内容。${coverageHint}`;
+        ? `暂时没找到包含已选食材的内容。文档读取时间：${loadedAt}。${coverageHint}`
+        : `暂时没找到包含已选食材的内容。${coverageHint}`;
     }
   } catch (error) {
     state.xhsItems = [];
+    state.resultFilterIngredient = ALL_RESULT_FILTER;
     if (error && error.name === "AbortError") {
       setStatus("这次有点慢（超过 25 秒），再点一次试试。");
       state.xhsNotice = "这次加载超时了，暂时没拿到可展示结果。";
@@ -2202,3 +2500,4 @@ render("tools");
 renderResults();
 refreshIngredientSuggestions();
 setStatus("先选食材，再点按钮，我来帮你配菜单。");
+syncDesktopPanelHeight(true);
