@@ -222,6 +222,22 @@ const ALL_RESULT_FILTER = "__ALL__";
 let storeCache = null;
 let suggestionRefreshToken = 0;
 let wallpaperResizeTimer = null;
+const pendingIngredientSelectionPromises = new Set();
+const MIN_STRICT_RESULT_ITEMS = 5;
+
+function trackPendingIngredientSelection(promise) {
+  let trackedPromise;
+  trackedPromise = Promise.resolve(promise).finally(() => {
+    pendingIngredientSelectionPromises.delete(trackedPromise);
+  });
+  pendingIngredientSelectionPromises.add(trackedPromise);
+  return trackedPromise;
+}
+
+async function waitForPendingIngredientSelections() {
+  if (pendingIngredientSelectionPromises.size === 0) return;
+  await Promise.allSettled([...pendingIngredientSelectionPromises]);
+}
 
 function ensureIngredientWallpaper() {
   if (typeof document === "undefined" || !document.body) return null;
@@ -598,16 +614,18 @@ function createOptionButton(type, item) {
       if (button.dataset.launching === "1") return;
       button.dataset.launching = "1";
       button.classList.add("is-launching");
-      animateIngredientEmojiDrop(button, item.emoji)
-        .catch(() => {})
-        .finally(() => {
-          button.dataset.launching = "0";
-          button.classList.remove("is-launching");
-          if (!list.includes(item.label)) {
-            list.push(item.label);
-          }
-          afterSelectionChanged();
-        });
+      trackPendingIngredientSelection(
+        animateIngredientEmojiDrop(button, item.emoji)
+          .catch(() => {})
+          .finally(() => {
+            button.dataset.launching = "0";
+            button.classList.remove("is-launching");
+            if (!list.includes(item.label)) {
+              list.push(item.label);
+            }
+            afterSelectionChanged();
+          })
+      );
       return;
     }
 
@@ -2113,64 +2131,100 @@ function buildMatches(storeData) {
   const selectedSet = new Set(selectedIngredients);
   const combos = Array.isArray(storeData.combos) ? storeData.combos : [];
 
-  const matchedCombos = combos
-    .map((combo) => {
-      const required = Array.isArray(combo.requiredIngredients) ? combo.requiredIngredients : [];
-      if (required.length === 0) return null;
-      // Show any combo that contains at least one selected ingredient, so even a
-      // single chosen ingredient can surface all related pairings and dishes.
-      const hitIngredients = required.filter((ingredient) => selectedSet.has(ingredient));
-      if (hitIngredients.length === 0) return null;
-      const missingRequiredIngredients = required.filter((ingredient) => !selectedSet.has(ingredient));
-      return {
-        ...combo,
-        _matchedSelectedIngredients: hitIngredients,
-        _missingRequiredIngredients: missingRequiredIngredients,
-      };
-    })
-    .filter(Boolean)
-    .sort((a, b) => {
-      if (a._matchedSelectedIngredients.length !== b._matchedSelectedIngredients.length) {
-        return b._matchedSelectedIngredients.length - a._matchedSelectedIngredients.length;
-      }
-      if (a._missingRequiredIngredients.length !== b._missingRequiredIngredients.length) {
-        return a._missingRequiredIngredients.length - b._missingRequiredIngredients.length;
-      }
-      if (a.requiredIngredients.length !== b.requiredIngredients.length) {
-        return a.requiredIngredients.length - b.requiredIngredients.length;
-      }
-      return String(a.comboName || "").localeCompare(String(b.comboName || ""), "zh-CN");
-    });
+  function collectMatchedCombos(mode) {
+    return combos
+      .map((combo) => {
+        const required = Array.isArray(combo.requiredIngredients) ? combo.requiredIngredients : [];
+        if (required.length === 0) return null;
+        const hitIngredients = required.filter((ingredient) => selectedSet.has(ingredient));
+        if (hitIngredients.length === 0) return null;
 
-  const items = matchedCombos
-    .flatMap((combo) =>
-      (Array.isArray(combo.items) ? combo.items : [])
-        .slice()
-        .sort((a, b) => (a.order || 0) - (b.order || 0))
-        .map((item) => {
-          const baseIngredients =
-            Array.isArray(item.ingredients) && item.ingredients.length > 0
-              ? item.ingredients
-              : Array.isArray(combo.requiredIngredients)
-                ? combo.requiredIngredients
-                : [];
-          const hitIngredients = intersect(selectedIngredients, baseIngredients);
+        if (mode === "strict") {
+          const canBuildFromSelection = required.every((ingredient) => selectedSet.has(ingredient));
+          if (!canBuildFromSelection) return null;
+          const unusedSelectedIngredients = selectedIngredients.filter((ingredient) => !required.includes(ingredient));
           return {
-            ...item,
-            _hitIngredients: hitIngredients,
-            _comboMatchedSelectedIngredients: combo._matchedSelectedIngredients,
-            _comboMissingRequiredIngredients: combo._missingRequiredIngredients,
+            ...combo,
+            _matchedSelectedIngredients: hitIngredients,
+            _missingRequiredIngredients: [],
+            _unusedSelectedIngredients: unusedSelectedIngredients,
           };
-        })
-    );
+        }
 
-  const tutorialItems = items.filter((item) => isTutorialLikeItem(item));
-  const recipeUniqueItems = dedupeItemsByRecipe(tutorialItems);
-  const uniqueItems = dedupeItemsByLink(recipeUniqueItems).slice(0, 40);
+        const missingRequiredIngredients = required.filter((ingredient) => !selectedSet.has(ingredient));
+        return {
+          ...combo,
+          _matchedSelectedIngredients: hitIngredients,
+          _missingRequiredIngredients: missingRequiredIngredients,
+          _unusedSelectedIngredients: [],
+        };
+      })
+      .filter(Boolean)
+      .sort((a, b) => {
+        if (a._matchedSelectedIngredients.length !== b._matchedSelectedIngredients.length) {
+          return b._matchedSelectedIngredients.length - a._matchedSelectedIngredients.length;
+        }
+
+        if (mode === "strict") {
+          if (a.requiredIngredients.length !== b.requiredIngredients.length) {
+            return b.requiredIngredients.length - a.requiredIngredients.length;
+          }
+          if (a._unusedSelectedIngredients.length !== b._unusedSelectedIngredients.length) {
+            return a._unusedSelectedIngredients.length - b._unusedSelectedIngredients.length;
+          }
+        } else {
+          if (a._missingRequiredIngredients.length !== b._missingRequiredIngredients.length) {
+            return a._missingRequiredIngredients.length - b._missingRequiredIngredients.length;
+          }
+          if (a.requiredIngredients.length !== b.requiredIngredients.length) {
+            return a.requiredIngredients.length - b.requiredIngredients.length;
+          }
+        }
+
+        return String(a.comboName || "").localeCompare(String(b.comboName || ""), "zh-CN");
+      });
+  }
+
+  function finalizeItems(matchedCombos) {
+    const items = matchedCombos
+      .flatMap((combo) =>
+        (Array.isArray(combo.items) ? combo.items : [])
+          .slice()
+          .sort((a, b) => (a.order || 0) - (b.order || 0))
+          .map((item) => {
+            const baseIngredients =
+              Array.isArray(item.ingredients) && item.ingredients.length > 0
+                ? item.ingredients
+                : Array.isArray(combo.requiredIngredients)
+                  ? combo.requiredIngredients
+                  : [];
+            const hitIngredients = intersect(selectedIngredients, baseIngredients);
+            return {
+              ...item,
+              _hitIngredients: hitIngredients,
+              _comboMatchedSelectedIngredients: combo._matchedSelectedIngredients,
+              _comboMissingRequiredIngredients: combo._missingRequiredIngredients,
+            };
+          })
+      );
+
+    const tutorialItems = items.filter((item) => isTutorialLikeItem(item));
+    const recipeUniqueItems = dedupeItemsByRecipe(tutorialItems);
+    return dedupeItemsByLink(recipeUniqueItems).slice(0, 40);
+  }
+
+  const strictMatchedCombos = collectMatchedCombos("strict");
+  const strictItems = finalizeItems(strictMatchedCombos);
+  const useStrictMatches = strictItems.length >= MIN_STRICT_RESULT_ITEMS;
+
+  const matchedCombos = useStrictMatches ? strictMatchedCombos : collectMatchedCombos("related");
+  const uniqueItems = useStrictMatches ? strictItems : finalizeItems(matchedCombos);
 
   return {
     items: uniqueItems,
     matchedComboCount: matchedCombos.length,
+    matchMode: useStrictMatches ? "strict" : "related",
+    strictItemCount: strictItems.length,
   };
 }
 
@@ -2423,6 +2477,18 @@ function renderResults() {
 }
 
 async function generate() {
+  if (state.isLoading) return;
+
+  const hasPendingIngredientSelections = pendingIngredientSelectionPromises.size > 0;
+  if (hasPendingIngredientSelections) {
+    state.isLoading = true;
+    updateGenerateButtonState();
+    setStatus("正在读取刚刚选择的食材...");
+    await waitForPendingIngredientSelections();
+    state.isLoading = false;
+    updateGenerateButtonState();
+  }
+
   if (state.ingredients.length === 0) {
     setStatus("先选至少 1 样食材，我再开始帮你推荐。");
     return;
@@ -2446,15 +2512,23 @@ async function generate() {
 
     const coverageHint = buildCoverageHint(storeData);
     if (matchResult.items.length > 0) {
-      setStatus(`找到了 ${matchResult.matchedComboCount} 组相关搭配，共 ${matchResult.items.length} 条做法。`);
+      const successStatus =
+        matchResult.matchMode === "strict"
+          ? `找到了 ${matchResult.matchedComboCount} 组可直接用已选食材做出的搭配，共 ${matchResult.items.length} 条做法。`
+          : `可直接匹配的菜品少于 ${MIN_STRICT_RESULT_ITEMS} 个，已补充相关做法，共 ${matchResult.items.length} 条。`;
+      const successNoticePrefix =
+        matchResult.matchMode === "strict"
+          ? "已经按你选的食材整理出可直接用这些食材做出的做法。当前优先展示所需食材都在已选范围内的结果。"
+          : `可直接匹配的菜品只有 ${matchResult.strictItemCount} 个，少于 ${MIN_STRICT_RESULT_ITEMS} 个，所以已自动补充相关做法。`;
+      setStatus(successStatus);
       state.xhsNotice = loadedAt
-        ? `已经按你选的食材整理出相关做法。只要搭配里包含你选中的任一食材，就会展示出来。数据来源：protein-vegetable-dish-links.md + vegetable-internal-pairings-direct-links.md + low-frequency-ingredient-pairings-supplement-links.md + baby-cabbage-bok-choy-pairings-supplement-links.md + doupi-fuzhu-pinggu-seafood-pairings-supplement-bilibili-links.md + 多份 *-direct-tutorial-links.md，读取时间：${loadedAt}。${coverageHint}`
-        : `已经按你选的食材整理出相关做法。只要搭配里包含你选中的任一食材，就会展示出来。数据来源：protein-vegetable-dish-links.md + vegetable-internal-pairings-direct-links.md + low-frequency-ingredient-pairings-supplement-links.md + baby-cabbage-bok-choy-pairings-supplement-links.md + doupi-fuzhu-pinggu-seafood-pairings-supplement-bilibili-links.md + 多份 *-direct-tutorial-links.md。${coverageHint}`;
+        ? `${successNoticePrefix}数据来源：protein-vegetable-dish-links.md + vegetable-internal-pairings-direct-links.md + low-frequency-ingredient-pairings-supplement-links.md + baby-cabbage-bok-choy-pairings-supplement-links.md + doupi-fuzhu-pinggu-seafood-pairings-supplement-bilibili-links.md + 多份 *-direct-tutorial-links.md，读取时间：${loadedAt}。${coverageHint}`
+        : `${successNoticePrefix}数据来源：protein-vegetable-dish-links.md + vegetable-internal-pairings-direct-links.md + low-frequency-ingredient-pairings-supplement-links.md + baby-cabbage-bok-choy-pairings-supplement-links.md + doupi-fuzhu-pinggu-seafood-pairings-supplement-bilibili-links.md + 多份 *-direct-tutorial-links.md。${coverageHint}`;
     } else {
-      setStatus("这次没找到包含已选食材的做法，试试换 1 样食材再看看。");
+      setStatus("这次没找到相关做法，试试减少、补充或更换 1 样食材。");
       state.xhsNotice = loadedAt
-        ? `暂时没找到包含已选食材的内容。文档读取时间：${loadedAt}。${coverageHint}`
-        : `暂时没找到包含已选食材的内容。${coverageHint}`;
+        ? `暂时没找到可展示内容。文档读取时间：${loadedAt}。${coverageHint}`
+        : `暂时没找到可展示内容。${coverageHint}`;
     }
   } catch (error) {
     state.xhsItems = [];
