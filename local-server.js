@@ -1,8 +1,9 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const os = require("os");
 
-const host = process.env.HOST || "127.0.0.1";
+const host = process.env.HOST || "0.0.0.0";
 const port = Number(process.env.PORT || process.argv[2] || 5180);
 const rootDir = __dirname;
 
@@ -487,8 +488,23 @@ function serveStatic(req, res, pathname) {
   });
 }
 
+function getLanAddresses() {
+  const interfaces = os.networkInterfaces();
+  const addresses = [];
+
+  Object.values(interfaces).forEach((list) => {
+    (list || []).forEach((item) => {
+      if (!item || item.family !== "IPv4" || item.internal) return;
+      addresses.push(item.address);
+    });
+  });
+
+  return Array.from(new Set(addresses));
+}
+
 const server = http.createServer(async (req, res) => {
-  const requestUrl = new URL(req.url || "/", `http://${host}:${port}`);
+  const baseHost = req.headers.host || `${host}:${port}`;
+  const requestUrl = new URL(req.url || "/", `http://${baseHost}`);
 
   if (requestUrl.pathname === "/api/recommend") {
     await handleRecommend(req, res);
@@ -499,5 +515,9 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(port, host, () => {
-  console.log(`Local server running at http://${host}:${port}`);
+  console.log(`Local server running at http://127.0.0.1:${port}`);
+  const lanAddresses = getLanAddresses();
+  lanAddresses.forEach((address) => {
+    console.log(`LAN access: http://${address}:${port}`);
+  });
 });

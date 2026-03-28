@@ -71,8 +71,8 @@ body.has-ingredient-wallpaper .ingredient-wallpaper {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 3.9rem;
-  font-size: clamp(1.75rem, 2.8vw, 2.45rem);
+  min-height: 4.35rem;
+  font-size: clamp(2.1rem, 3.1vw, 2.85rem);
   line-height: 1;
   user-select: none;
   opacity: 0.18;
@@ -81,6 +81,24 @@ body.has-ingredient-wallpaper .ingredient-wallpaper {
   filter: saturate(0.92);
   text-shadow: 0 8px 20px rgba(255, 255, 255, 0.22);
   animation: wallpaperFloat 14s ease-in-out infinite alternate;
+}
+
+.ingredient-wallpaper__symbol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(2.15rem, 3.1vw, 2.95rem);
+  height: clamp(2.15rem, 3.1vw, 2.95rem);
+}
+
+.ingredient-wallpaper__symbol--image {
+  object-fit: contain;
+  filter: saturate(0.85) brightness(0.98);
+}
+
+.ingredient-wallpaper__symbol--emoji {
+  font-size: inherit;
+  line-height: 1;
 }
 
 .container {
@@ -214,6 +232,9 @@ button:hover {
 
 .group-title {
   margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   font-size: 0.96rem;
   color: #244e49;
   letter-spacing: 0.01em;
@@ -250,6 +271,9 @@ button:hover {
 
 .subgroup-title {
   margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
   font-size: 0.84rem;
   color: #2f5a53;
   font-weight: 700;
@@ -283,7 +307,36 @@ button:hover {
 }
 
 .option-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
   white-space: nowrap;
+}
+
+.option-label-text {
+  line-height: 1.1;
+}
+
+.option-symbol,
+.tag-symbol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 1.45rem;
+  height: 1.45rem;
+}
+
+.option-symbol--image,
+.tag-symbol--image {
+  object-fit: contain;
+  filter: drop-shadow(0 1px 1px rgba(64, 100, 92, 0.12));
+}
+
+.option-symbol--emoji,
+.tag-symbol--emoji {
+  font-size: 1.18rem;
+  line-height: 1;
 }
 
 .option-btn.active {
@@ -385,9 +438,29 @@ button:hover {
 
 .selected-group-title {
   margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
   color: #2e5953;
   font-size: 0.82rem;
   font-weight: 700;
+}
+
+.group-title-symbol,
+.subgroup-title-symbol,
+.selected-group-title-symbol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.group-title-symbol--image,
+.subgroup-title-symbol--image,
+.selected-group-title-symbol--image {
+  object-fit: contain;
 }
 
 .selected-group-count {
@@ -419,6 +492,13 @@ button:hover {
   border: 1px solid #a9d9cd;
   background: var(--tag-bg);
   font-size: 0.9rem;
+}
+
+.tag-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  min-width: 0;
 }
 
 .remove {

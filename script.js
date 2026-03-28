@@ -3,38 +3,41 @@
     {
       label: "蛋白类",
       emoji: "🍖",
+      icon: "./assets/icons/ingredients/protein-beef.svg",
       subgroups: [
         {
           label: "肉禽蛋",
           emoji: "🥩",
+          icon: "./assets/icons/ingredients/protein-egg-chicken.svg",
           items: [
-            { label: "鸡蛋", emoji: "🥚" },
-            { label: "鹌鹑蛋", emoji: "🥚" },
-            { label: "鸡胸肉", emoji: "🍗" },
-            { label: "鸡腿肉", emoji: "🍖" },
-            { label: "鸡翅", emoji: "🍗" },
-            { label: "猪肉", emoji: "🥩" },
-            { label: "五花肉", emoji: "🥓" },
-            { label: "里脊肉", emoji: "🥩" },
-            { label: "排骨", emoji: "🍖" },
-            { label: "牛肉", emoji: "🐄" },
-            { label: "肉末", emoji: "🥩" },
-            { label: "午餐肉", emoji: "🥫" },
-            { label: "腊肠", emoji: "🌭" },
+            { label: "鸡蛋", emoji: "🥚", icon: "./assets/icons/ingredients/protein-egg-chicken.svg" },
+            { label: "鹌鹑蛋", emoji: "🥚", icon: "./assets/icons/ingredients/protein-egg-quail.svg" },
+            { label: "鸡胸肉", emoji: "🍗", icon: "./assets/icons/ingredients/protein-chicken-breast.svg" },
+            { label: "鸡腿肉", emoji: "🍖", icon: "./assets/icons/ingredients/protein-chicken-drumstick.svg" },
+            { label: "鸡翅", emoji: "🍗", icon: "./assets/icons/ingredients/protein-chicken-wing.svg" },
+            { label: "猪肉", emoji: "🥩", icon: "./assets/icons/ingredients/protein-pork-slice.svg" },
+            { label: "五花肉", emoji: "🥓", icon: "./assets/icons/ingredients/protein-pork-belly.svg" },
+            { label: "里脊肉", emoji: "🥩", icon: "./assets/icons/ingredients/protein-tenderloin.svg" },
+            { label: "排骨", emoji: "🍖", icon: "./assets/icons/ingredients/protein-ribs.svg" },
+            { label: "牛肉", emoji: "🐄", icon: "./assets/icons/ingredients/protein-beef.svg" },
+            { label: "肉末", emoji: "🥩", icon: "./assets/icons/ingredients/protein-mince.svg" },
+            { label: "午餐肉", emoji: "🥫", icon: "./assets/icons/ingredients/protein-luncheon-meat.svg" },
+            { label: "腊肠", emoji: "🌭", icon: "./assets/icons/ingredients/protein-sausage.svg" },
           ],
         },
         {
           label: "水产海鲜",
           emoji: "🦐",
+          icon: "./assets/icons/ingredients/seafood-shrimp.svg",
           items: [
-            { label: "虾仁", emoji: "🦐" },
-            { label: "鱼片", emoji: "🐟" },
-            { label: "三文鱼", emoji: "🍣" },
-            { label: "鳕鱼", emoji: "🐟" },
-            { label: "带鱼", emoji: "🐠" },
-            { label: "蛤蜊", emoji: "🦪" },
-            { label: "鱿鱼", emoji: "🦑" },
-            { label: "扇贝", emoji: "🦪" },
+            { label: "虾仁", emoji: "🦐", icon: "./assets/icons/ingredients/seafood-shrimp.svg" },
+            { label: "鱼片", emoji: "🐟", icon: "./assets/icons/ingredients/seafood-fish-fillet.svg" },
+            { label: "三文鱼", emoji: "🍣", icon: "./assets/icons/ingredients/seafood-salmon.svg" },
+            { label: "鳕鱼", emoji: "🐟", icon: "./assets/icons/ingredients/seafood-cod.svg" },
+            { label: "带鱼", emoji: "🐠", icon: "./assets/icons/ingredients/seafood-hairtail.svg" },
+            { label: "蛤蜊", emoji: "🦪", icon: "./assets/icons/ingredients/seafood-clam.svg" },
+            { label: "鱿鱼", emoji: "🦑", icon: "./assets/icons/ingredients/seafood-squid.svg" },
+            { label: "扇贝", emoji: "🦪", icon: "./assets/icons/ingredients/seafood-scallop.svg" },
           ],
         },
       ],
@@ -42,51 +45,54 @@
     {
       label: "鲜材类",
       emoji: "🥬",
+      icon: "./assets/icons/ingredients/veg-broccoli.svg",
       subgroups: [
         {
           label: "蔬菜",
           emoji: "🥕",
+          icon: "./assets/icons/ingredients/veg-carrot.svg",
           items: [
-            { label: "番茄", emoji: "🍅" },
-            { label: "土豆", emoji: "🥔" },
-            { label: "洋葱", emoji: "🧅" },
-            { label: "胡萝卜", emoji: "🥕" },
-            { label: "青椒", emoji: "🫑" },
-            { label: "黄瓜", emoji: "🥒" },
-            { label: "生菜", emoji: "🥬" },
-            { label: "小白菜", emoji: "🥬" },
-            { label: "娃娃菜", emoji: "🥬" },
-            { label: "西兰花", emoji: "🥦" },
-            { label: "菠菜", emoji: "🥬" },
-            { label: "白菜", emoji: "🥬" },
-            { label: "包菜", emoji: "🥬" },
-            { label: "芹菜", emoji: "🌿" },
-            { label: "豆芽", emoji: "🌱" },
-            { label: "芦笋", emoji: "🌿" },
-            { label: "茄子", emoji: "🍆" },
-            { label: "西葫芦", emoji: "🥒" },
-            { label: "菜花", emoji: "🥦" },
-            { label: "玉米", emoji: "🌽" },
-            { label: "南瓜", emoji: "🎃" },
-            { label: "莲藕", emoji: "🪷" },
+            { label: "番茄", emoji: "🍅", icon: "./assets/icons/ingredients/veg-tomato.svg" },
+            { label: "土豆", emoji: "🥔", icon: "./assets/icons/ingredients/veg-potato.svg" },
+            { label: "洋葱", emoji: "🧅", icon: "./assets/icons/ingredients/veg-onion.svg" },
+            { label: "胡萝卜", emoji: "🥕", icon: "./assets/icons/ingredients/veg-carrot.svg" },
+            { label: "青椒", emoji: "🫑", icon: "./assets/icons/ingredients/veg-bell-pepper.svg" },
+            { label: "黄瓜", emoji: "🥒", icon: "./assets/icons/ingredients/veg-cucumber.svg" },
+            { label: "生菜", emoji: "🥬", icon: "./assets/icons/ingredients/veg-lettuce.svg" },
+            { label: "小白菜", emoji: "🥬", icon: "./assets/icons/ingredients/veg-bok-choy.svg" },
+            { label: "娃娃菜", emoji: "🥬", icon: "./assets/icons/ingredients/veg-baby-cabbage.svg" },
+            { label: "西兰花", emoji: "🥦", icon: "./assets/icons/ingredients/veg-broccoli.svg" },
+            { label: "菠菜", emoji: "🥬", icon: "./assets/icons/ingredients/veg-spinach.svg" },
+            { label: "白菜", emoji: "🥬", icon: "./assets/icons/ingredients/veg-napa-cabbage.svg" },
+            { label: "包菜", emoji: "🥬", icon: "./assets/icons/ingredients/veg-cabbage.svg" },
+            { label: "芹菜", emoji: "🌿", icon: "./assets/icons/ingredients/veg-celery.svg" },
+            { label: "豆芽", emoji: "🌱", icon: "./assets/icons/ingredients/veg-bean-sprout.svg" },
+            { label: "芦笋", emoji: "🌿", icon: "./assets/icons/ingredients/veg-asparagus.svg" },
+            { label: "茄子", emoji: "🍆", icon: "./assets/icons/ingredients/veg-eggplant.svg" },
+            { label: "西葫芦", emoji: "🥒", icon: "./assets/icons/ingredients/veg-zucchini.svg" },
+            { label: "菜花", emoji: "🥦", icon: "./assets/icons/ingredients/veg-cauliflower.svg" },
+            { label: "玉米", emoji: "🌽", icon: "./assets/icons/ingredients/veg-corn.svg" },
+            { label: "南瓜", emoji: "🎃", icon: "./assets/icons/ingredients/veg-pumpkin.svg" },
+            { label: "莲藕", emoji: "🪷", icon: "./assets/icons/ingredients/veg-lotus-root.svg" },
           ],
         },
         {
           label: "豆制品菌菇",
           emoji: "🍄",
+          icon: "./assets/icons/ingredients/mushroom-shiitake.svg",
           items: [
-            { label: "豆腐", emoji: "🫘" },
-            { label: "嫩豆腐", emoji: "🫘" },
-            { label: "老豆腐", emoji: "🫘" },
-            { label: "豆干", emoji: "🫘" },
-            { label: "腐竹", emoji: "🫘" },
-            { label: "豆皮", emoji: "🫘" },
-            { label: "香菇", emoji: "🍄" },
-            { label: "杏鲍菇", emoji: "🍄" },
-            { label: "金针菇", emoji: "🍄" },
-            { label: "白玉菇", emoji: "🍄" },
-            { label: "平菇", emoji: "🍄" },
-            { label: "木耳", emoji: "🍄" },
+            { label: "豆腐", emoji: "🫘", icon: "./assets/icons/ingredients/tofu-soft.svg" },
+            { label: "嫩豆腐", emoji: "🫘", icon: "./assets/icons/ingredients/tofu-silken.svg" },
+            { label: "老豆腐", emoji: "🫘", icon: "./assets/icons/ingredients/tofu-firm.svg" },
+            { label: "豆干", emoji: "🫘", icon: "./assets/icons/ingredients/tofu-dried.svg" },
+            { label: "腐竹", emoji: "🫘", icon: "./assets/icons/ingredients/tofu-stick.svg" },
+            { label: "豆皮", emoji: "🫘", icon: "./assets/icons/ingredients/tofu-sheet.svg" },
+            { label: "香菇", emoji: "🍄", icon: "./assets/icons/ingredients/mushroom-shiitake.svg" },
+            { label: "杏鲍菇", emoji: "🍄", icon: "./assets/icons/ingredients/mushroom-king-oyster.svg" },
+            { label: "金针菇", emoji: "🍄", icon: "./assets/icons/ingredients/mushroom-enoki.svg" },
+            { label: "白玉菇", emoji: "🍄", icon: "./assets/icons/ingredients/mushroom-white-beech.svg" },
+            { label: "平菇", emoji: "🍄", icon: "./assets/icons/ingredients/mushroom-oyster.svg" },
+            { label: "木耳", emoji: "🍄", icon: "./assets/icons/ingredients/mushroom-wood-ear.svg" },
           ],
         },
       ],
@@ -94,53 +100,57 @@
     {
       label: "碳水类",
       emoji: "🍚",
+      icon: "./assets/icons/ingredients/carb-rice.svg",
       subgroups: [
         {
           label: "米饭面条类",
           emoji: "🍚",
+          icon: "./assets/icons/ingredients/carb-rice.svg",
           items: [
-            { label: "米饭", emoji: "🍚" },
-            { label: "面条", emoji: "🍜" },
-            { label: "挂面", emoji: "🍜" },
-            { label: "意面", emoji: "🍝" },
+            { label: "米饭", emoji: "🍚", icon: "./assets/icons/ingredients/carb-rice.svg" },
+            { label: "面条", emoji: "🍜", icon: "./assets/icons/ingredients/carb-noodles.svg" },
+            { label: "挂面", emoji: "🍜", icon: "./assets/icons/ingredients/carb-dried-noodles.svg" },
+            { label: "意面", emoji: "🍝", icon: "./assets/icons/ingredients/carb-pasta.svg" },
           ],
         },
         {
           label: "粉面类",
           emoji: "🍜",
+          icon: "./assets/icons/ingredients/carb-noodles.svg",
           items: [
-            { label: "米粉", emoji: "🍜" },
-            { label: "河粉", emoji: "🍜" },
-            { label: "年糕", emoji: "🍡" },
+            { label: "米粉", emoji: "🍜", icon: "./assets/icons/ingredients/carb-rice-noodles.svg" },
+            { label: "河粉", emoji: "🍜", icon: "./assets/icons/ingredients/carb-flat-rice-noodles.svg" },
+            { label: "年糕", emoji: "🍡", icon: "./assets/icons/ingredients/carb-rice-cake.svg" },
           ],
         },
         {
           label: "面点类",
           emoji: "🥟",
+          icon: "./assets/icons/ingredients/carb-dumpling-wrapper.svg",
           items: [
-            { label: "饺子皮", emoji: "🥟" },
-            { label: "吐司", emoji: "🍞" },
-            { label: "馒头", emoji: "🥯" },
-            { label: "燕麦", emoji: "🌾" },
+            { label: "饺子皮", emoji: "🥟", icon: "./assets/icons/ingredients/carb-dumpling-wrapper.svg" },
+            { label: "吐司", emoji: "🍞", icon: "./assets/icons/ingredients/carb-toast.svg" },
+            { label: "馒头", emoji: "🥯", icon: "./assets/icons/ingredients/carb-mantou.svg" },
+            { label: "燕麦", emoji: "🌾", icon: "./assets/icons/ingredients/carb-oats.svg" },
           ],
         },
       ],
     },
   ],
   tools: [
-    { label: "炒锅", emoji: "🍳" },
-    { label: "汤锅", emoji: "🍲" },
-    { label: "平底锅", emoji: "🥘" },
-    { label: "电饭煲", emoji: "🍚" },
-    { label: "烤箱", emoji: "🔥" },
-    { label: "空气炸锅", emoji: "🌬️" },
-    { label: "微波炉", emoji: "📡" },
-    { label: "蒸锅", emoji: "♨️" },
-    { label: "刀", emoji: "🔪" },
-    { label: "砧板", emoji: "🪵" },
-    { label: "漏勺", emoji: "🥄" },
-    { label: "打蛋器", emoji: "🥣" },
-    { label: "搅拌机", emoji: "🌀" },
+    { label: "炒锅", emoji: "🍳", icon: "./assets/icons/tools/tool-wok.svg" },
+    { label: "汤锅", emoji: "🍲", icon: "./assets/icons/tools/tool-soup-pot.svg" },
+    { label: "平底锅", emoji: "🥘", icon: "./assets/icons/tools/tool-skillet.svg" },
+    { label: "电饭煲", emoji: "🍚", icon: "./assets/icons/tools/tool-rice-cooker.svg" },
+    { label: "烤箱", emoji: "🔥", icon: "./assets/icons/tools/tool-oven.svg" },
+    { label: "空气炸锅", emoji: "🌬️", icon: "./assets/icons/tools/tool-air-fryer.svg" },
+    { label: "微波炉", emoji: "📡", icon: "./assets/icons/tools/tool-microwave.svg" },
+    { label: "蒸锅", emoji: "♨️", icon: "./assets/icons/tools/tool-steamer.svg" },
+    { label: "刀", emoji: "🔪", icon: "./assets/icons/tools/tool-knife.svg" },
+    { label: "砧板", emoji: "🪵", icon: "./assets/icons/tools/tool-cutting-board.svg" },
+    { label: "漏勺", emoji: "🥄", icon: "./assets/icons/tools/tool-slotted-spoon.svg" },
+    { label: "打蛋器", emoji: "🥣", icon: "./assets/icons/tools/tool-whisk.svg" },
+    { label: "搅拌机", emoji: "🌀", icon: "./assets/icons/tools/tool-blender.svg" },
   ],
 };
 
@@ -188,9 +198,13 @@ const INGREDIENT_GROUP_META = Object.fromEntries(
   )
 );
 
-const ICON_BY_LABEL = {
+const EMOJI_BY_LABEL = {
   ingredients: Object.fromEntries(FLAT_INGREDIENTS.map((item) => [item.label, item.emoji])),
   tools: Object.fromEntries(PRESETS.tools.map((item) => [item.label, item.emoji])),
+};
+const VISUAL_BY_LABEL = {
+  ingredients: Object.fromEntries(FLAT_INGREDIENTS.map((item) => [item.label, { emoji: item.emoji, icon: item.icon || "" }])),
+  tools: Object.fromEntries(PRESETS.tools.map((item) => [item.label, { emoji: item.emoji, icon: item.icon || "" }])),
 };
 
 const state = {
@@ -248,18 +262,53 @@ function setIngredientSuggestStatus(text) {
   if (ui.ingredientSuggestStatus) ui.ingredientSuggestStatus.textContent = text;
 }
 
-function getIngredientWallpaperSymbols() {
+function getIngredientWallpaperVisuals() {
   return sortIngredientsForMatch(state.ingredients)
-    .map((label) => ICON_BY_LABEL.ingredients[label] || "🍽️")
-    .filter(Boolean);
+    .map((label) => ({
+      label,
+      ...(VISUAL_BY_LABEL.ingredients[label] || {
+        emoji: EMOJI_BY_LABEL.ingredients[label] || "🍽️",
+        icon: "",
+      }),
+    }))
+    .filter((visual) => visual.icon || visual.emoji);
+}
+
+function createItemVisual(visual, className, fallbackEmoji = "✅", options = {}) {
+  const { loading = "lazy" } = options;
+  if (visual && visual.icon) {
+    const img = document.createElement("img");
+    img.className = `${className} ${className}--image`;
+    img.src = visual.icon;
+    img.alt = "";
+    img.decoding = "async";
+    img.loading = loading;
+    img.draggable = false;
+    img.setAttribute("aria-hidden", "true");
+    return img;
+  }
+
+  const emoji = document.createElement("span");
+  emoji.className = `${className} ${className}--emoji`;
+  emoji.textContent = (visual && visual.emoji) || fallbackEmoji;
+  emoji.setAttribute("aria-hidden", "true");
+  return emoji;
+}
+
+function appendLabeledVisual(container, visual, className, text, fallbackEmoji = "✅") {
+  container.appendChild(createItemVisual(visual, `${className}-symbol`, fallbackEmoji));
+  const textNode = document.createElement("span");
+  textNode.className = `${className}-text`;
+  textNode.textContent = text;
+  container.appendChild(textNode);
 }
 
 function updateIngredientWallpaper(force = false) {
   const wallpaper = ui.ingredientWallpaper;
   if (!wallpaper || typeof window === "undefined" || !document.body) return;
 
-  const symbols = getIngredientWallpaperSymbols();
-  if (symbols.length === 0) {
+  const visuals = getIngredientWallpaperVisuals();
+  if (visuals.length === 0) {
     wallpaper.replaceChildren();
     wallpaper.dataset.signature = "";
     wallpaper.style.removeProperty("--ingredient-wallpaper-columns");
@@ -275,7 +324,7 @@ function updateIngredientWallpaper(force = false) {
   const minRows = compactLayout ? 9 : 7;
   const cols = Math.max(minCols, Math.ceil(viewportWidth / cellSize));
   const rows = Math.max(minRows, Math.ceil(viewportHeight / cellSize) + 1);
-  const signature = `${symbols.join("|")}::${cols}x${rows}`;
+  const signature = `${visuals.map((visual) => `${visual.label}:${visual.icon || visual.emoji}`).join("|")}::${cols}x${rows}`;
 
   if (!force && wallpaper.dataset.signature === signature) {
     document.body.classList.add("has-ingredient-wallpaper");
@@ -291,7 +340,11 @@ function updateIngredientWallpaper(force = false) {
   for (let index = 0; index < total; index += 1) {
     const item = document.createElement("span");
     item.className = "ingredient-wallpaper__item";
-    item.textContent = symbols[index % symbols.length];
+    item.appendChild(
+      createItemVisual(visuals[index % visuals.length], "ingredient-wallpaper__symbol", "🍽️", {
+        loading: "eager",
+      })
+    );
 
     const drift = ((index % 4) - 1.5) * (compactLayout ? 4 : 6);
     const rotate = ((index % 6) - 2.5) * 3;
@@ -321,9 +374,9 @@ if (typeof window !== "undefined") {
   window.addEventListener("resize", scheduleIngredientWallpaperRefresh);
 }
 
-function animateIngredientEmojiDrop(sourceButton, emojiText) {
+function animateIngredientEmojiDrop(sourceButton, fallbackEmoji = "🍽️") {
   return new Promise((resolve) => {
-    if (!sourceButton || !ui.ingredientTags || !emojiText) {
+    if (!sourceButton || !ui.ingredientTags) {
       resolve();
       return;
     }
@@ -333,18 +386,34 @@ function animateIngredientEmojiDrop(sourceButton, emojiText) {
     }
 
     const sourceRect = sourceButton.getBoundingClientRect();
+    const sourceSymbol = sourceButton.querySelector(".option-symbol");
+    const sourceSymbolRect = sourceSymbol ? sourceSymbol.getBoundingClientRect() : sourceRect;
     const targetRect = ui.ingredientTags.getBoundingClientRect();
-    if (!sourceRect.width || !targetRect.width) {
+    if (!sourceSymbolRect.width || !targetRect.width) {
       resolve();
       return;
     }
 
     const flyer = document.createElement("span");
     flyer.className = "emoji-flyer";
-    flyer.textContent = emojiText;
+    if (sourceSymbol) {
+      const visualClone = sourceSymbol.cloneNode(true);
+      if (visualClone instanceof HTMLElement) {
+        visualClone.removeAttribute("id");
+      }
+      if (visualClone instanceof HTMLImageElement) {
+        visualClone.removeAttribute("loading");
+        visualClone.removeAttribute("decoding");
+        visualClone.draggable = false;
+        visualClone.setAttribute("aria-hidden", "true");
+      }
+      flyer.appendChild(visualClone);
+    } else {
+      flyer.textContent = fallbackEmoji;
+    }
 
-    const startX = sourceRect.left + Math.min(20, sourceRect.width * 0.5);
-    const startY = sourceRect.top + sourceRect.height * 0.5 - 8;
+    const startX = sourceSymbolRect.left + sourceSymbolRect.width * 0.5;
+    const startY = sourceSymbolRect.top + sourceSymbolRect.height * 0.5;
     const endX = targetRect.left + Math.min(30, targetRect.width * 0.25);
     const endY = targetRect.top + Math.min(30, Math.max(14, targetRect.height * 0.45));
 
@@ -433,7 +502,12 @@ function createOptionButton(type, item) {
 
   const text = document.createElement("span");
   text.className = "option-label";
-  text.textContent = `${item.emoji} ${item.label}`;
+  text.appendChild(createItemVisual(item, "option-symbol"));
+
+  const labelText = document.createElement("span");
+  labelText.className = "option-label-text";
+  labelText.textContent = item.label;
+  text.appendChild(labelText);
   button.appendChild(text);
 
   button.addEventListener("click", () => {
@@ -484,8 +558,13 @@ function createSelectedTag(type, labelText) {
   tag.className = "tag";
 
   const label = document.createElement("span");
-  const icon = ICON_BY_LABEL[type][labelText] || "✅";
-  label.textContent = `${icon} ${labelText}`;
+  label.className = "tag-label";
+  const visual = VISUAL_BY_LABEL[type][labelText] || { emoji: "✅", icon: "" };
+  label.appendChild(createItemVisual(visual, "tag-symbol"));
+
+  const tagText = document.createElement("span");
+  tagText.textContent = labelText;
+  label.appendChild(tagText);
 
   const removeButton = document.createElement("button");
   removeButton.type = "button";
@@ -517,7 +596,7 @@ function renderIngredientOptions(container) {
 
     const groupTitle = document.createElement("h3");
     groupTitle.className = "group-title";
-    groupTitle.textContent = `${group.emoji} ${group.label}`;
+    appendLabeledVisual(groupTitle, group, "group-title", group.label, group.emoji);
     groupHead.appendChild(groupTitle);
 
     const groupItems = group.subgroups.flatMap((subgroup) => subgroup.items);
@@ -538,7 +617,7 @@ function renderIngredientOptions(container) {
 
       const subTitle = document.createElement("h4");
       subTitle.className = "subgroup-title";
-      subTitle.textContent = `${subgroup.emoji} ${subgroup.label}`;
+      appendLabeledVisual(subTitle, subgroup, "subgroup-title", subgroup.label, subgroup.emoji);
       subHead.appendChild(subTitle);
 
       const subSelectedCount = subgroup.items.filter((item) => isSelected("ingredients", item.label)).length;
@@ -607,7 +686,7 @@ function renderSelected(type, container) {
 
       const title = document.createElement("p");
       title.className = "selected-group-title";
-      title.textContent = `${group.emoji} ${group.label}`;
+      appendLabeledVisual(title, group, "selected-group-title", group.label, group.emoji);
       head.appendChild(title);
 
       const count = document.createElement("span");
@@ -849,7 +928,7 @@ function computeSuggestedIngredients(selectedIngredients, combos) {
     const containsAllSelected = selectedIngredients.every((ingredient) => required.includes(ingredient));
     if (!containsAllSelected) return;
     required.forEach((ingredient) => {
-      if (!selectedSet.has(ingredient) && ICON_BY_LABEL.ingredients[ingredient]) {
+      if (!selectedSet.has(ingredient) && EMOJI_BY_LABEL.ingredients[ingredient]) {
         suggestions.add(ingredient);
       }
     });
@@ -1900,10 +1979,22 @@ async function loadStore(signal, options = {}) {
   if (storeCache && !forceRefresh) {
     return storeCache;
   }
-  const [baseResponse, vegetableInternalResponse, lowFrequencyResponse, ...directResponses] = await Promise.all([
+  const [
+    baseResponse,
+    vegetableInternalResponse,
+    lowFrequencyResponse,
+    babyCabbageBokChoyResponse,
+    doupiFuzhuPingguSeafoodBilibiliResponse,
+    ...directResponses
+  ] = await Promise.all([
     fetch("/protein-vegetable-dish-links.md", { signal, cache: "no-store" }),
     fetch("/vegetable-internal-pairings-direct-links.md", { signal, cache: "no-store" }),
     fetch("/low-frequency-ingredient-pairings-supplement-links.md", { signal, cache: "no-store" }),
+    fetch("/baby-cabbage-bok-choy-pairings-supplement-links.md", { signal, cache: "no-store" }),
+    fetch("/doupi-fuzhu-pinggu-seafood-pairings-supplement-bilibili-links.md", {
+      signal,
+      cache: "no-store",
+    }),
     ...DIRECT_TUTORIAL_SOURCES.map((source) => fetch(source.path, { signal, cache: "no-store" })),
   ]);
   if (!baseResponse.ok) {
@@ -1917,26 +2008,55 @@ async function loadStore(signal, options = {}) {
       `文档加载失败 (/low-frequency-ingredient-pairings-supplement-links.md, ${lowFrequencyResponse.status})`
     );
   }
+  if (!babyCabbageBokChoyResponse.ok) {
+    throw new Error(
+      `文档加载失败 (/baby-cabbage-bok-choy-pairings-supplement-links.md, ${babyCabbageBokChoyResponse.status})`
+    );
+  }
+  if (!doupiFuzhuPingguSeafoodBilibiliResponse.ok) {
+    throw new Error(
+      `文档加载失败 (/doupi-fuzhu-pinggu-seafood-pairings-supplement-bilibili-links.md, ${doupiFuzhuPingguSeafoodBilibiliResponse.status})`
+    );
+  }
   directResponses.forEach((response, index) => {
     if (response.ok) return;
     const source = DIRECT_TUTORIAL_SOURCES[index];
     throw new Error(`文档加载失败 (${source.path}, ${response.status})`);
   });
 
-  const [baseMarkdownText, vegetableInternalMarkdownText, lowFrequencyMarkdownText, ...directMarkdownTexts] =
-    await Promise.all([
+  const [
+    baseMarkdownText,
+    vegetableInternalMarkdownText,
+    lowFrequencyMarkdownText,
+    babyCabbageBokChoyMarkdownText,
+    doupiFuzhuPingguSeafoodBilibiliMarkdownText,
+    ...directMarkdownTexts
+  ] = await Promise.all([
     baseResponse.text(),
     vegetableInternalResponse.text(),
     lowFrequencyResponse.text(),
+    babyCabbageBokChoyResponse.text(),
+    doupiFuzhuPingguSeafoodBilibiliResponse.text(),
     ...directResponses.map((response) => response.text()),
   ]);
   const baseData = parseDishLinksMarkdown(baseMarkdownText);
   const vegetableInternalData = parseVegetableInternalPairingsMarkdown(vegetableInternalMarkdownText);
   const lowFrequencyData = parseLowFrequencySupplementMarkdown(lowFrequencyMarkdownText);
+  const babyCabbageBokChoyData = parseLowFrequencySupplementMarkdown(babyCabbageBokChoyMarkdownText);
+  const doupiFuzhuPingguSeafoodBilibiliData = parseLowFrequencySupplementMarkdown(
+    doupiFuzhuPingguSeafoodBilibiliMarkdownText
+  );
   const directData = directMarkdownTexts.map((markdownText, index) =>
     DIRECT_TUTORIAL_SOURCES[index].parser(markdownText)
   );
-  const mergedData = mergeParsedStores([baseData, vegetableInternalData, lowFrequencyData, ...directData]);
+  const mergedData = mergeParsedStores([
+    baseData,
+    vegetableInternalData,
+    lowFrequencyData,
+    babyCabbageBokChoyData,
+    doupiFuzhuPingguSeafoodBilibiliData,
+    ...directData,
+  ]);
   if (!Array.isArray(mergedData.items) || mergedData.items.length === 0) {
     throw new Error("文档格式错误：未解析到可用条目");
   }
@@ -2031,8 +2151,8 @@ async function generate() {
     if (matchResult.items.length > 0) {
       setStatus(`找到了 ${matchResult.strictComboCount} 组搭配，共 ${matchResult.items.length} 条做法。`);
       state.xhsNotice = loadedAt
-        ? `已经按你选的食材完成匹配。数据来源：protein-vegetable-dish-links.md + vegetable-internal-pairings-direct-links.md + low-frequency-ingredient-pairings-supplement-links.md + 多份 *-direct-tutorial-links.md，读取时间：${loadedAt}。${coverageHint}`
-        : `已经按你选的食材完成匹配。数据来源：protein-vegetable-dish-links.md + vegetable-internal-pairings-direct-links.md + low-frequency-ingredient-pairings-supplement-links.md + 多份 *-direct-tutorial-links.md。${coverageHint}`;
+        ? `已经按你选的食材完成匹配。数据来源：protein-vegetable-dish-links.md + vegetable-internal-pairings-direct-links.md + low-frequency-ingredient-pairings-supplement-links.md + baby-cabbage-bok-choy-pairings-supplement-links.md + doupi-fuzhu-pinggu-seafood-pairings-supplement-bilibili-links.md + 多份 *-direct-tutorial-links.md，读取时间：${loadedAt}。${coverageHint}`
+        : `已经按你选的食材完成匹配。数据来源：protein-vegetable-dish-links.md + vegetable-internal-pairings-direct-links.md + low-frequency-ingredient-pairings-supplement-links.md + baby-cabbage-bok-choy-pairings-supplement-links.md + doupi-fuzhu-pinggu-seafood-pairings-supplement-bilibili-links.md + 多份 *-direct-tutorial-links.md。${coverageHint}`;
     } else {
       setStatus("这次没找到完全匹配的做法，试试减少或更换 1 个食材。");
       state.xhsNotice = loadedAt
