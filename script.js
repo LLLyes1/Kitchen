@@ -213,6 +213,10 @@ const state = {
   suggestedIngredients: [],
   isLoading: false,
   xhsItems: [],
+  resultGroups: {
+    strict: [],
+    related: [],
+  },
   xhsNotice: "",
   resultFilterIngredient: "__ALL__",
 };
@@ -223,7 +227,6 @@ let storeCache = null;
 let suggestionRefreshToken = 0;
 let wallpaperResizeTimer = null;
 const pendingIngredientSelectionPromises = new Set();
-const MIN_STRICT_RESULT_ITEMS = 5;
 
 function trackPendingIngredientSelection(promise) {
   let trackedPromise;
@@ -1104,13 +1107,7 @@ function isTutorialLikeItem(item) {
 function dedupeItemsByLink(items) {
   const seen = new Map();
   (Array.isArray(items) ? items : []).forEach((item) => {
-    const bilibiliVideoKey = extractBilibiliVideoDedupeKey(item && item.url);
-    const dedupeKey =
-      bilibiliVideoKey ||
-      normalizeUrlForDedupe(item && item.url) ||
-      `${String(item && item.title || "").trim()}||${String(item && item.type || "").trim()}||${String(
-        (item && item.ingredients || []).join("|")
-      ).trim()}`;
+    const dedupeKey = buildLinkIdentityKey(item);
     if (!dedupeKey) return;
     const existing = seen.get(dedupeKey);
     if (!existing) {
@@ -1122,6 +1119,35 @@ function dedupeItemsByLink(items) {
     }
   });
   return Array.from(seen.values());
+}
+
+function buildLinkIdentityKey(item) {
+  return (
+    extractBilibiliVideoDedupeKey(item && item.url) ||
+    normalizeUrlForDedupe(item && item.url) ||
+    `${String((item && item.title) || "").trim()}||${String((item && item.type) || "").trim()}||${String(
+      ((item && item.ingredients) || []).join("|")
+    ).trim()}`
+  );
+}
+
+function buildItemIdentityKeys(item) {
+  return Array.from(
+    new Set([buildRecipeDedupeKey(item), buildLinkIdentityKey(item)].filter((value) => String(value || "").trim()))
+  );
+}
+
+function excludeItemsPresentInBase(items, baseItems) {
+  const baseKeys = new Set();
+  (Array.isArray(baseItems) ? baseItems : []).forEach((item) => {
+    buildItemIdentityKeys(item).forEach((key) => baseKeys.add(key));
+  });
+
+  return (Array.isArray(items) ? items : []).filter((item) => {
+    const keys = buildItemIdentityKeys(item);
+    if (keys.length === 0) return true;
+    return !keys.some((key) => baseKeys.has(key));
+  });
 }
 
 function setSuggestedIngredients(nextList) {
@@ -2215,16 +2241,16 @@ function buildMatches(storeData) {
 
   const strictMatchedCombos = collectMatchedCombos("strict");
   const strictItems = finalizeItems(strictMatchedCombos);
-  const useStrictMatches = strictItems.length >= MIN_STRICT_RESULT_ITEMS;
-
-  const matchedCombos = useStrictMatches ? strictMatchedCombos : collectMatchedCombos("related");
-  const uniqueItems = useStrictMatches ? strictItems : finalizeItems(matchedCombos);
+  const relatedMatchedCombos = collectMatchedCombos("related");
+  const relatedItems = excludeItemsPresentInBase(finalizeItems(relatedMatchedCombos), strictItems);
+  const uniqueItems = [...strictItems, ...relatedItems];
 
   return {
     items: uniqueItems,
-    matchedComboCount: matchedCombos.length,
-    matchMode: useStrictMatches ? "strict" : "related",
-    strictItemCount: strictItems.length,
+    strictItems,
+    relatedItems,
+    strictComboCount: strictMatchedCombos.length,
+    relatedComboCount: relatedMatchedCombos.length,
   };
 }
 
@@ -2441,10 +2467,49 @@ function renderResultFilterBar(items) {
   });
 }
 
+function createResultGroupSection(title, items, emptyText, countLabel) {
+  const section = document.createElement("section");
+  section.className = "result-group";
+
+  const head = document.createElement("div");
+  head.className = "result-group-head";
+
+  const heading = document.createElement("h4");
+  heading.className = "result-group-title";
+  heading.textContent = title;
+  head.appendChild(heading);
+
+  const count = document.createElement("span");
+  count.className = "result-group-count";
+  count.textContent = countLabel;
+  head.appendChild(count);
+
+  section.appendChild(head);
+
+  const grid = document.createElement("div");
+  grid.className = "recipe-grid";
+
+  if (items.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = emptyText;
+    grid.appendChild(empty);
+  } else {
+    items.forEach((item) => {
+      grid.appendChild(createResultCard(item));
+    });
+  }
+
+  section.appendChild(grid);
+  return section;
+}
+
 function renderResults() {
   if (!ui.xhsCollectionResults) return;
 
-  const items = Array.isArray(state.xhsItems) ? state.xhsItems : [];
+  const strictItems = Array.isArray(state.resultGroups.strict) ? state.resultGroups.strict : [];
+  const relatedItems = Array.isArray(state.resultGroups.related) ? state.resultGroups.related : [];
+  const items = [...strictItems, ...relatedItems];
   renderResultFilterBar(items);
   ui.xhsCollectionResults.innerHTML = "";
 
@@ -2456,12 +2521,15 @@ function renderResults() {
     return;
   }
 
-  const filteredItems =
+  const filterItems = (list) =>
     state.resultFilterIngredient === ALL_RESULT_FILTER
-      ? items
-      : items.filter((item) => getResultItemIngredients(item).includes(state.resultFilterIngredient));
+      ? list
+      : list.filter((item) => getResultItemIngredients(item).includes(state.resultFilterIngredient));
 
-  if (filteredItems.length === 0) {
+  const filteredStrictItems = filterItems(strictItems);
+  const filteredRelatedItems = filterItems(relatedItems);
+
+  if (filteredStrictItems.length === 0 && filteredRelatedItems.length === 0) {
     const empty = document.createElement("p");
     empty.className = "empty";
     empty.textContent = "这个食材筛选下暂时没有做法，试试切换到其他食材。";
@@ -2470,9 +2538,26 @@ function renderResults() {
     return;
   }
 
-  filteredItems.forEach((item) => {
-    ui.xhsCollectionResults.appendChild(createResultCard(item));
-  });
+  ui.xhsCollectionResults.appendChild(
+    createResultGroupSection(
+      "完全符合",
+      filteredStrictItems,
+      "这次还没有完全符合当前所选食材范围的菜品。",
+      `${filteredStrictItems.length} 条`
+    )
+  );
+
+  if (relatedItems.length > 0 || filteredRelatedItems.length > 0) {
+    ui.xhsCollectionResults.appendChild(
+      createResultGroupSection(
+        "相关做法",
+        filteredRelatedItems,
+        "当前筛选下暂时没有更多相关做法。",
+        `${filteredRelatedItems.length} 条`
+      )
+    );
+  }
+
   scheduleDesktopPanelHeightSync();
 }
 
@@ -2508,22 +2593,20 @@ async function generate() {
 
     const matchResult = buildMatches(storeData);
     state.xhsItems = matchResult.items;
+    state.resultGroups = {
+      strict: matchResult.strictItems,
+      related: matchResult.relatedItems,
+    };
     state.resultFilterIngredient = ALL_RESULT_FILTER;
 
     const coverageHint = buildCoverageHint(storeData);
     if (matchResult.items.length > 0) {
-      const successStatus =
-        matchResult.matchMode === "strict"
-          ? `找到了 ${matchResult.matchedComboCount} 组可直接用已选食材做出的搭配，共 ${matchResult.items.length} 条做法。`
-          : `可直接匹配的菜品少于 ${MIN_STRICT_RESULT_ITEMS} 个，已补充相关做法，共 ${matchResult.items.length} 条。`;
-      const successNoticePrefix =
-        matchResult.matchMode === "strict"
-          ? "已经按你选的食材整理出可直接用这些食材做出的做法。当前优先展示所需食材都在已选范围内的结果。"
-          : `可直接匹配的菜品只有 ${matchResult.strictItemCount} 个，少于 ${MIN_STRICT_RESULT_ITEMS} 个，所以已自动补充相关做法。`;
-      setStatus(successStatus);
+      setStatus(
+        `完全符合 ${matchResult.strictItems.length} 条，相关做法 ${matchResult.relatedItems.length} 条，共 ${matchResult.items.length} 条。`
+      );
       state.xhsNotice = loadedAt
-        ? `${successNoticePrefix}数据来源：protein-vegetable-dish-links.md + vegetable-internal-pairings-direct-links.md + low-frequency-ingredient-pairings-supplement-links.md + baby-cabbage-bok-choy-pairings-supplement-links.md + doupi-fuzhu-pinggu-seafood-pairings-supplement-bilibili-links.md + 多份 *-direct-tutorial-links.md，读取时间：${loadedAt}。${coverageHint}`
-        : `${successNoticePrefix}数据来源：protein-vegetable-dish-links.md + vegetable-internal-pairings-direct-links.md + low-frequency-ingredient-pairings-supplement-links.md + baby-cabbage-bok-choy-pairings-supplement-links.md + doupi-fuzhu-pinggu-seafood-pairings-supplement-bilibili-links.md + 多份 *-direct-tutorial-links.md。${coverageHint}`;
+        ? `已经按你选的食材拆分出两组结果：先展示完全符合的菜品，再展示相关做法。数据来源：protein-vegetable-dish-links.md + vegetable-internal-pairings-direct-links.md + low-frequency-ingredient-pairings-supplement-links.md + baby-cabbage-bok-choy-pairings-supplement-links.md + doupi-fuzhu-pinggu-seafood-pairings-supplement-bilibili-links.md + 多份 *-direct-tutorial-links.md，读取时间：${loadedAt}。${coverageHint}`
+        : `已经按你选的食材拆分出两组结果：先展示完全符合的菜品，再展示相关做法。数据来源：protein-vegetable-dish-links.md + vegetable-internal-pairings-direct-links.md + low-frequency-ingredient-pairings-supplement-links.md + baby-cabbage-bok-choy-pairings-supplement-links.md + doupi-fuzhu-pinggu-seafood-pairings-supplement-bilibili-links.md + 多份 *-direct-tutorial-links.md。${coverageHint}`;
     } else {
       setStatus("这次没找到相关做法，试试减少、补充或更换 1 样食材。");
       state.xhsNotice = loadedAt
@@ -2532,6 +2615,7 @@ async function generate() {
     }
   } catch (error) {
     state.xhsItems = [];
+    state.resultGroups = { strict: [], related: [] };
     state.resultFilterIngredient = ALL_RESULT_FILTER;
     if (error && error.name === "AbortError") {
       setStatus("这次有点慢（超过 25 秒），再点一次试试。");
